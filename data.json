@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-20 12:43:46 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-20 18:44:13 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -10,14 +10,14 @@
     "tabela_pl": [
       {
         "druzyna": "Arsenal",
-        "m": 15,
-        "w": 10,
+        "m": 16,
+        "w": 11,
         "r": 4,
         "p": 1,
-        "gz": 25,
-        "gs": 12,
-        "bilans": 13,
-        "pkt": 34,
+        "gz": 28,
+        "gs": 14,
+        "bilans": 14,
+        "pkt": 37,
         "poz": 1
       },
       {
@@ -33,6 +33,18 @@
         "poz": 2
       },
       {
+        "druzyna": "Brighton",
+        "m": 16,
+        "w": 9,
+        "r": 3,
+        "p": 4,
+        "gz": 32,
+        "gs": 11,
+        "bilans": 21,
+        "pkt": 30,
+        "poz": 3
+      },
+      {
         "druzyna": "Liverpool",
         "m": 16,
         "w": 8,
@@ -42,18 +54,6 @@
         "gs": 16,
         "bilans": 7,
         "pkt": 29,
-        "poz": 3
-      },
-      {
-        "druzyna": "Brighton",
-        "m": 15,
-        "w": 8,
-        "r": 3,
-        "p": 4,
-        "gz": 28,
-        "gs": 11,
-        "bilans": 17,
-        "pkt": 27,
         "poz": 4
       },
       {
@@ -153,16 +153,28 @@
         "poz": 12
       },
       {
-        "druzyna": "Everton",
-        "m": 15,
+        "druzyna": "Nott'm Forest",
+        "m": 16,
         "w": 4,
         "r": 6,
-        "p": 5,
+        "p": 6,
         "gz": 17,
         "gs": 21,
         "bilans": -4,
         "pkt": 18,
         "poz": 13
+      },
+      {
+        "druzyna": "Everton",
+        "m": 16,
+        "w": 4,
+        "r": 6,
+        "p": 6,
+        "gz": 18,
+        "gs": 23,
+        "bilans": -5,
+        "pkt": 18,
+        "poz": 14
       },
       {
         "druzyna": "Coventry City",
@@ -174,19 +186,19 @@
         "gs": 34,
         "bilans": -17,
         "pkt": 16,
-        "poz": 14
+        "poz": 15
       },
       {
-        "druzyna": "Nott'm Forest",
-        "m": 15,
+        "druzyna": "Sunderland",
+        "m": 16,
         "w": 3,
-        "r": 6,
-        "p": 6,
-        "gz": 15,
-        "gs": 20,
-        "bilans": -5,
-        "pkt": 15,
-        "poz": 15
+        "r": 5,
+        "p": 8,
+        "gz": 14,
+        "gs": 25,
+        "bilans": -11,
+        "pkt": 14,
+        "poz": 16
       },
       {
         "druzyna": "Fulham",
@@ -198,53 +210,41 @@
         "gs": 23,
         "bilans": -8,
         "pkt": 13,
-        "poz": 16
-      },
-      {
-        "druzyna": "Sunderland",
-        "m": 15,
-        "w": 3,
-        "r": 4,
-        "p": 8,
-        "gz": 12,
-        "gs": 23,
-        "bilans": -11,
-        "pkt": 13,
         "poz": 17
       },
       {
-        "druzyna": "Ipswich Town",
-        "m": 15,
+        "druzyna": "Crystal Palace",
+        "m": 16,
         "w": 3,
         "r": 3,
-        "p": 9,
-        "gz": 18,
-        "gs": 31,
-        "bilans": -13,
+        "p": 10,
+        "gz": 22,
+        "gs": 38,
+        "bilans": -16,
         "pkt": 12,
         "poz": 18
       },
       {
-        "druzyna": "Man Utd",
-        "m": 15,
-        "w": 2,
-        "r": 5,
-        "p": 8,
-        "gz": 19,
-        "gs": 32,
-        "bilans": -13,
-        "pkt": 11,
+        "druzyna": "Ipswich Town",
+        "m": 16,
+        "w": 3,
+        "r": 3,
+        "p": 10,
+        "gz": 18,
+        "gs": 35,
+        "bilans": -17,
+        "pkt": 12,
         "poz": 19
       },
       {
-        "druzyna": "Crystal Palace",
-        "m": 15,
-        "w": 3,
-        "r": 2,
-        "p": 10,
-        "gz": 20,
-        "gs": 36,
-        "bilans": -16,
+        "druzyna": "Man Utd",
+        "m": 16,
+        "w": 2,
+        "r": 5,
+        "p": 9,
+        "gz": 21,
+        "gs": 35,
+        "bilans": -14,
         "pkt": 11,
         "poz": 20
       }
