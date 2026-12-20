@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOTSTATS</title>
+  <!-- Czcionka Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            spurs: {
+              navy: '#132257',
+              deep: '#0B1538',
+              light: '#1E3580',
+              surface: '#F4F6F9',
+              border: '#E2E8F0',
+              positive: '#16A34A',
+              negative: '#DC2626',
+              slate: '#475569',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .tab-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pitch-bg {
+      background: repeating-linear-gradient(
+        0deg,
+        #1e6b3a 0px,
+        #1e6b3a 42px,
+        #237842 42px,
+        #237842 84px
+      );
+    }
+    .player-node {
+      transition: transform 0.15s ease;
+    }
+    .player-node:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      z-index: 30;
+    }
+    .player-node.active-node .avatar-ring {
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #132257;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-spurs-surface text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- NAGŁÓWEK: CZYSTY DESIGN HOTSTATS + OKRĄGŁE LOGO + 5 ZAKŁADEK          -->
+  <!-- ===================================================================== -->
+  <header class="bg-spurs-deep text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Okrągłe autorskie logo (motyw koguta) + nazwa HOTSTATS -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-md shrink-0 p-1.5 border-2 border-spurs-light" aria-label="Logo HOTSTATS">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stylizowana piłka u podstawy -->
+              <circle cx="32" cy="51" r="7" stroke="#132257" stroke-width="2.6" fill="#F4F6F9"/>
+              <path d="M27.5 48.5L32 51L36.5 48.5M32 51V57" stroke="#132257" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Autorska geometryczna sylwetka koguta stojącego na piłce -->
+              <path d="M32 44V37M32 37L27 33C24 30.5 23 26.5 25 23C26.5 20.5 29.5 19.5 32 19.5C34.5 19.5 36.5 17.5 36.5 15C36.5 13 35 11.5 33 11.5C31.5 11.5 30.5 12.2 30 13.2" stroke="#132257" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Grzebień i dziób -->
+              <path d="M31 11C31 8.5 33 7 35 8C36.5 6.8 38.5 8 38 10" stroke="#132257" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36.8 14L41 15.2L36.8 16.5" fill="#132257"/>
+              <!-- Skrzydło i ogon -->
+              <path d="M25 24C21 23 18 19.5 18.5 15.5C21.5 16.5 23.5 18.5 24.5 21" stroke="#132257" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 37C36.5 36.5 40 32.5 39.5 27.5C39 24.5 37 22.5 34.5 22" stroke="#132257" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+            HOTSTATS
+          </h1>
+        </div>
+
+        <!-- 5 zakładek nawigacji bez nawiasów -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0" aria-label="Główna nawigacja">
+          <button type="button" data-tab="first-team" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white text-spurs-navy shadow-sm cursor-pointer">
+            Pierwsza XI
+          </button>
+          <button type="button" data-tab="match-history" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10 cursor-pointer">
+            Historia meczów
+          </button>
+          <button type="button" data-tab="ranking" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10 cursor-pointer">
+            Ranking
+          </button>
+          <button type="button" data-tab="academy-u21" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10 cursor-pointer">
+            Akademia U21
+          </button>
+          <button type="button" data-tab="squad" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10 cursor-pointer">
+            Kadra
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- GŁÓWNA ZAWARTOŚĆ STRONY: 5 ZAKŁADEK                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 1: PIERWSZA XI (STRONA GŁÓWNA)                             -->
+    <!-- =================================================================== -->
+    <section id="tab-first-team" class="tab-panel space-y-6">
+      <!-- 1. Ostatnie 5 meczów na środku na samej górze + Man of the Match -->
+      <div class="bg-white rounded-2xl border border-spurs-border p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="text-center">
+          <h2 class="text-base sm:text-lg font-extrabold text-spurs-navy">Ostatnie 5 meczów</h2>
+          <p class="text-xs text-spurs-slate mt-0.5">Forma w Premier League oraz zawodnik meczu według algorytmu ocen</p>
+        </div>
+        <div id="last-five-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <!-- 2. Terminarz na 5 meczów do przodu -->
+      <div class="bg-white rounded-2xl border border-spurs-border p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-spurs-navy">Terminarz — najbliższe 5 meczów</h2>
+            <p class="text-xs text-spurs-slate">Potwierdzony kalendarz Premier League 2026/27</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-navy text-xs font-semibold border border-spurs-border">
+            Premier League
+          </span>
+        </div>
+        <div id="upcoming-five-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <!-- 3. Pełna tabela Premier League ze strefami pucharów i spadku -->
+      <div class="bg-white rounded-2xl border border-spurs-border shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-spurs-border flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-spurs-navy">Tabela Premier League</h2>
+            <p class="text-xs text-spurs-slate">Sezon 2026/27 &bull; Stan po 15. kolejce</p>
+          </div>
+          <!-- Legenda stref -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span> Liga Mistrzów (1–4)</span>
+            <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span> Liga Europy (5)</span>
+            <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> Liga Konferencji (6)</span>
+            <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-sm bg-red-600"></span> Spadek (18–20)</span>
+          </div>
+        </div>
+        <div id="pl-standings-container" class="overflow-x-auto">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 2: HISTORIA MECZÓW & INTERAKTYWNE BOISKO                   -->
+    <!-- =================================================================== -->
+    <section id="tab-match-history" class="tab-panel hidden space-y-6">
+      <!-- Pasek wyboru meczu -->
+      <div class="bg-white rounded-2xl border border-spurs-border p-4 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-spurs-slate mb-2.5">Wybierz mecz z historii</div>
+        <div id="match-selector" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <!-- Nagłówek wybranego meczu -->
+      <div id="match-header-card" class="bg-spurs-navy text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+        <!-- Generowane w JS -->
+      </div>
+
+      <!-- Siatka: Boisko po lewej + Inspektor zawodnika po prawej -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-spurs-border p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="pitch-formation-title" class="text-sm sm:text-base font-extrabold text-spurs-navy">Ustawienie taktyczne</h3>
+            <span id="pitch-coach-badge" class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-navy text-xs font-bold border border-spurs-border">
+              Trener: Roberto De Zerbi
+            </span>
+          </div>
+
+          <div class="relative w-full aspect-[4/5] sm:aspect-[10/11] rounded-2xl overflow-hidden pitch-bg border-2 border-emerald-900/40 shadow-inner select-none">
+            <!-- Linie boiska (SVG) -->
+            <svg viewBox="0 0 400 460" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-60">
+              <rect x="12" y="12" width="376" height="436" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="12" y1="230" x2="388" y2="230" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="200" cy="230" r="46" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="200" cy="230" r="3" fill="#FFFFFF" />
+              <rect x="100" y="12" width="200" height="68" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <rect x="148" y="12" width="104" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <rect x="100" y="380" width="200" height="68" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <rect x="148" y="424" width="104" height="24" fill="none" stroke="#FFFFFF" stroke-width="2" />
+            </svg>
+
+            <div id="pitch-players-layer" class="absolute inset-0">
+              <!-- Generowane w JS -->
+            </div>
+          </div>
+          <p class="text-[11px] text-spurs-slate text-center">
+            Kliknij zawodnika na boisku lub rezerwowego poniżej, aby zobaczyć jego najlepszą cechę z meczu oraz rzeczywiste pozytywy i błędy.
+          </p>
+
+          <!-- Sekcja rezerwowych i ich ocen w danym meczu -->
+          <div class="pt-3 border-t border-spurs-border space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-spurs-navy">Rezerwowi i oceny</h4>
+              <span id="subs-count-badge" class="text-[11px] font-semibold text-spurs-slate">0 zawodników</span>
+            </div>
+            <div id="pitch-subs-layer" class="space-y-2">
+              <!-- Generowane w JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div id="player-inspector" class="bg-white rounded-2xl border border-spurs-border p-5 shadow-sm">
+            <!-- Generowane w JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 3: RANKING (POZYTYWY VS BŁĘDY + 5 STATYSTYK NA POZYCJĘ)    -->
+    <!-- =================================================================== -->
+    <section id="tab-ranking" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-spurs-border p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-spurs-navy">Ranking zawodników</h2>
+            <p class="text-xs text-spurs-slate">5 kluczowych statystyk dla wybranej pozycji (w tym wskaźniki na 90 minut), średnia z ostatnich 5 meczów i całego sezonu</p>
+          </div>
+          <!-- Legenda kolorów ocen -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-red-600 text-white">&lt; 4.5</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500 text-white">4.5–6.4</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white">6.5–7.9</span>
+            <span class="px-2 py-0.5 rounded bg-blue-600 text-white">8.0+</span>
+          </div>
+        </div>
+
+        <div id="ranking-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <div id="ranking-content" class="bg-white rounded-2xl border border-spurs-border shadow-sm overflow-x-auto">
+        <!-- Generowane w JS -->
+      </div>
+
+      <!-- Panel szczegółowych statystyk wybranego zawodnika z wykresem kołowym -->
+      <div id="ranking-player-detail" class="hidden bg-white rounded-2xl border border-spurs-border p-5 sm:p-6 shadow-sm">
+        <!-- Generowane w JS po kliknięciu w zawodnika w tabeli Rankingu -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 4: AKADEMIA U21 (BEZ OCEN)                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-academy-u21" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-spurs-navy text-white rounded-2xl p-5 shadow-sm">
+          <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Premier League 2</div>
+          <div class="text-xl font-extrabold mt-1">5. miejsce (16 pkt)</div>
+          <div class="text-xs text-slate-300 mt-1">8 meczów: 5W &ndash; 1R &ndash; 2P</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-spurs-border p-5 shadow-sm">
+          <div class="text-xs uppercase tracking-wider text-spurs-slate font-semibold">Bilans bramkowy</div>
+          <div class="text-xl font-extrabold text-spurs-navy mt-1">19 : 14 (+5)</div>
+          <div class="text-xs text-spurs-slate mt-1">Potwierdzone (grudzień 2026)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-spurs-border p-5 shadow-sm">
+          <div class="text-xs uppercase tracking-wider text-spurs-slate font-semibold">Najlepszy strzelec U21</div>
+          <div class="text-xl font-extrabold text-spurs-navy mt-1">Tyrese Hall</div>
+          <div class="text-xs text-spurs-positive font-semibold mt-1">5 goli w PL2</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-spurs-border p-5 shadow-sm">
+          <div class="text-xs uppercase tracking-wider text-spurs-slate font-semibold">Najbliższy mecz U21</div>
+          <div class="text-base font-extrabold text-spurs-navy mt-1">Spurs U21 &ndash; Brighton U21</div>
+          <div class="text-xs text-spurs-slate mt-1">21.12.2026 &bull; Bez algorytmu ocen</div>
+        </div>
+      </div>
+
+      <div id="u21-dynamic-container" class="space-y-4">
+        <!-- Generowane w JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ZAKŁADKA 5: KADRA (2 TABELE: 1. ZESPÓŁ ORAZ REZERWY U21)            -->
+    <!-- =================================================================== -->
+    <section id="tab-squad" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-spurs-navy">Kadra klubu</h2>
+          <p class="text-xs text-spurs-slate">Zawodnicy występujący w obu drużynach wyświetlani są w obu tabelach</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+          <span class="text-spurs-slate font-semibold">Skala ocen:</span>
+          <span class="px-2 py-0.5 rounded bg-red-600 text-white">&lt; 4.5</span>
+          <span class="px-2 py-0.5 rounded bg-amber-500 text-white">4.5–6.4</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white">6.5–7.9</span>
+          <span class="px-2 py-0.5 rounded bg-blue-600 text-white">8.0+</span>
+        </div>
+      </div>
+
+      <!-- Tabela 1: Pierwszy zespół -->
+      <div class="bg-white rounded-2xl border border-spurs-border shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-spurs-border flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-spurs-navy">Pierwszy zespół</h3>
+          <span id="squad-first-count" class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-navy text-xs font-bold border border-spurs-border">0</span>
+        </div>
+        <div id="squad-first-table" class="overflow-x-auto">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <!-- Tabela 2: Rezerwy (U21) -->
+      <div class="bg-white rounded-2xl border border-spurs-border shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-spurs-border flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-spurs-navy">Rezerwy (Akademia U21)</h3>
+          <span id="squad-reserves-count" class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-navy text-xs font-bold border border-spurs-border">0</span>
+        </div>
+        <div id="squad-reserves-table" class="overflow-x-auto">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- STOPKA: AUTOR, CZAS AKTUALIZACJI I KLAUZULA PRAWNA                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-spurs-deep text-slate-300 border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4 text-xs">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <div class="text-white font-bold text-sm">Autor: Tymoteusz Pachura</div>
+          <div id="footer-timestamp" class="text-slate-400 mt-1">Automatyczne odświeżanie aktywne</div>
+        </div>
+        <div id="footer-sources" class="flex flex-wrap items-center justify-center md:justify-end gap-2">
+          <!-- Generowane w JS -->
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-[11px] text-slate-300 leading-relaxed text-center md:text-left">
+        Projekt nieoficjalny, edukacyjny i niekomercyjny. Strona nie jest powiązana z Tottenham Hotspur FC ani Premier League. Wszelkie nazwy klubów i rozgrywek użyte zostały wyłącznie w celach informacyjnych. Strona nie wykorzystuje oficjalnych znaków towarowych ani zdjęć chronionych prawem autorskim.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA JAVASCRIPT (CZYSTY VANILLA JS)                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SŁOWNIKI POZYCJI I 5 KLUCZOWYCH STATYSTYK DLA KAŻDEJ POZYCJI W RANKINGU
+    // =========================================================================
+    const NAZWY_POZYCJI = {
+      BR: 'BR',
+      SO: 'ŚO',
+      BO: 'BO',
+      DP_SP: 'DP/ŚP',
+      SPO: 'ŚPO',
+      SKR: 'SKR',
+      N: 'N',
+    };
+
+    // Definicja 5 najważniejszych metryk dla każdej pozycji (w tym wskaźniki na 90 min)
+    const METRYKI_POZYCJI = {
+      ALL: [
+        { klucz: 'gole_90', etykieta: 'Gole / 90' },
+        { klucz: 'asysty_90', etykieta: 'Asysty / 90' },
+        { klucz: 'celnosc_podan', etykieta: 'Celność pod. %' },
+        { klucz: 'odb_przech_90', etykieta: 'Odb.+Prz. / 90' },
+        { klucz: 'bilans', etykieta: 'Bilans (+ / −)' },
+      ],
+      BR: [
+        { klucz: 'obrony_90', etykieta: 'Obrony / 90' },
+        { klucz: 'czyste_konta', etykieta: 'Czyste konta' },
+        { klucz: 'celnosc_podan', etykieta: 'Celność pod. %' },
+        { klucz: 'wpuszczone_90', etykieta: 'Wpuszcz. / 90' },
+        { klucz: 'bilans', etykieta: 'Bilans (+ / −)' },
+      ],
+      SO: [
+        { klucz: 'celnosc_podan', etykieta: 'Celność pod. %' },
+        { klucz: 'podania_90', etykieta: 'Podania / 90' },
+        { klucz: 'odb_przech_90', etykieta: 'Odb.+Prz. / 90' },
+        { klucz: 'pojedynki_proc', etykieta: 'Pojedynki %' },
+        { klucz: 'bilans', etykieta: 'Bilans (+ / −)' },
+      ],
+      BO: [
+        { klucz: 'kluczowe_90', etykieta: 'Klucz. pod. / 90' },
+        { klucz: 'asysty_90', etykieta: 'Asysty / 90' },
+        { klucz: 'odb_przech_90', etykieta: 'Odb.+Prz. / 90' },
+        { klucz: 'dryblingi_90', etykieta: 'Dryblingi / 90' },
+        { klucz: 'bilans', etykieta: 'Bilans (+ / −)' },
+      ],
+      DP_SP: [
+        { klucz: 'celnosc_podan', etykieta: 'Celność pod. %' },
+        { klucz: 'podania_90', etykieta: 'Podania / 90' },
+        { klucz: 'odb_przech_90', etykieta: 'Odb.+Prz. / 90' },
+        { klucz: 'dryblingi_90', etykieta: 'Wyjścia 1v1 / 90' },
+        { klucz: 'kluczowe_90', etykieta: 'Klucz. pod. / 90' },
+      ],
+      SPO: [
+        { klucz: 'kluczowe_90', etykieta: 'Klucz. pod. / 90' },
+        { klucz: 'gole_90', etykieta: 'Gole / 90' },
+        { klucz: 'asysty_90', etykieta: 'Asysty / 90' },
+        { klucz: 'dryblingi_90', etykieta: 'Dryblingi / 90' },
+        { klucz: 'bilans', etykieta: 'Bilans (+ / −)' },
+      ],
+      SKR: [
+        { klucz: 'dryblingi_90', etykieta: 'Dryblingi / 90' },
+        { klucz: 'gole_90', etykieta: 'Gole / 90' },
+        { klucz: 'asysty_90', etykieta: 'Asysty / 90' },
+        { klucz: 'strzaly_celne_90', etykieta: 'Celne strz. / 90' },
+        { klucz: 'kluczowe_90', etykieta: 'Klucz. pod. / 90' },
+      ],
+      N: [
+        { klucz: 'gole_90', etykieta: 'Gole / 90' },
+        { klucz: 'strzaly_celne_90', etykieta: 'Celne strz. / 90' },
+        { klucz: 'asysty_90', etykieta: 'Asysty / 90' },
+        { klucz: 'kluczowe_90', etykieta: 'Klucz. pod. / 90' },
+        { klucz: 'pojedynki_proc', etykieta: 'Pojedynki %' },
+      ],
+    };
+
+    // =========================================================================
+    // 2. POTWIERDZONE DANE BAZOWE (GRUDZIEŃ 2026 — 100% FAKTÓW, ZERO ZMYŚLEŃ)
+    // =========================================================================
+    const TABELA_PL_BAZOWA = [
+      { poz: 1, druzyna: 'Arsenal', m: 15, w: 10, r: 4, p: 1, gz: 25, gs: 12, bilans: 13, pkt: 34 },
+      { poz: 2, druzyna: 'Manchester City', m: 15, w: 8, r: 4, p: 3, gz: 30, gs: 20, bilans: 10, pkt: 28 },
+      { poz: 3, druzyna: 'Brighton & Hove Albion', m: 15, w: 8, r: 3, p: 4, gz: 28, gs: 11, bilans: 17, pkt: 27 },
+      { poz: 4, druzyna: 'Liverpool', m: 15, w: 7, r: 5, p: 3, gz: 21, gs: 15, bilans: 6, pkt: 26 },
+      { poz: 5, druzyna: 'Brentford', m: 15, w: 6, r: 7, p: 2, gz: 28, gs: 13, bilans: 15, pkt: 25 },
+      { poz: 6, druzyna: 'Hull City', m: 15, w: 6, r: 6, p: 3, gz: 21, gs: 14, bilans: 7, pkt: 24 },
+      { poz: 7, druzyna: 'Leeds United', m: 15, w: 6, r: 6, p: 3, gz: 19, gs: 12, bilans: 7, pkt: 24 },
+      { poz: 8, druzyna: 'Chelsea', m: 15, w: 7, r: 2, p: 6, gz: 30, gs: 27, bilans: 3, pkt: 23 },
+      { poz: 9, druzyna: 'Aston Villa', m: 15, w: 5, r: 7, p: 3, gz: 27, gs: 23, bilans: 4, pkt: 22 },
+      { poz: 10, druzyna: 'Newcastle United', m: 15, w: 6, r: 4, p: 5, gz: 21, gs: 20, bilans: 1, pkt: 22 },
+      { poz: 11, druzyna: 'AFC Bournemouth', m: 15, w: 6, r: 4, p: 5, gz: 21, gs: 21, bilans: 0, pkt: 22 },
+      { poz: 12, druzyna: 'Tottenham Hotspur', m: 15, w: 5, r: 5, p: 5, gz: 16, gs: 15, bilans: 1, pkt: 20 },
+      { poz: 13, druzyna: 'Everton', m: 15, w: 4, r: 6, p: 5, gz: 17, gs: 21, bilans: -4, pkt: 18 },
+      { poz: 14, druzyna: 'Nottingham Forest', m: 15, w: 3, r: 6, p: 6, gz: 15, gs: 20, bilans: -5, pkt: 15 },
+      { poz: 15, druzyna: 'Coventry City', m: 15, w: 5, r: 0, p: 10, gz: 16, gs: 33, bilans: -17, pkt: 15 },
+      { poz: 16, druzyna: 'Fulham', m: 15, w: 2, r: 7, p: 6, gz: 15, gs: 20, bilans: -5, pkt: 13 },
+      { poz: 17, druzyna: 'Sunderland', m: 15, w: 3, r: 4, p: 8, gz: 12, gs: 23, bilans: -11, pkt: 13 },
+      { poz: 18, druzyna: 'Ipswich Town', m: 15, w: 3, r: 3, p: 9, gz: 18, gs: 31, bilans: -13, pkt: 12 },
+      { poz: 19, druzyna: 'Manchester United', m: 15, w: 2, r: 5, p: 8, gz: 19, gs: 32, bilans: -13, pkt: 11 },
+      { poz: 20, druzyna: 'Crystal Palace', m: 15, w: 3, r: 2, p: 10, gz: 20, gs: 36, bilans: -16, pkt: 11 },
+    ];
+
+    const DANE_BAZOWE = {
+      tryb_bazowy: true,
+      ostatnia_aktualizacja_utc: '19.12.2026 (baza)',
+      autor: 'Tymoteusz Pachura',
+      trener: 'Roberto De Zerbi',
+      zrodla: { fpl_api: false, api_football: false },
+      pierwsza_druzyna: {
+        tabela_pl: TABELA_PL_BAZOWA,
+        // Pełna, oficjalna kadra pierwszego zespołu Tottenham Hotspur 2026/27 (wiek + spotkania WYŁĄCZNIE w Premier League)
+        kadra_oficjalna: [
+          { nazwa: 'Antonín Kinský', pozycja: 'BR', wiek: 23, mecze_pl: 15 },
+          { nazwa: 'Martin Dúbravka', pozycja: 'BR', wiek: 37, mecze_pl: 0 },
+          { nazwa: 'Brandon Austin', pozycja: 'BR', wiek: 27, mecze_pl: 0 },
+          { nazwa: 'Andy Robertson', pozycja: 'BO', wiek: 32, mecze_pl: 14 },
+          { nazwa: 'Tosin Adarabioyo', pozycja: 'SO', wiek: 29, mecze_pl: 3 },
+          { nazwa: 'Marcos Senesi', pozycja: 'SO', wiek: 29, mecze_pl: 5 },
+          { nazwa: 'Jan Paul van Hecke', pozycja: 'SO', wiek: 26, mecze_pl: 14 },
+          { nazwa: 'Destiny Udogie', pozycja: 'BO', wiek: 24, mecze_pl: 9 },
+          { nazwa: 'Pedro Porro', pozycja: 'BO', wiek: 27, mecze_pl: 10 },
+          { nazwa: 'Ben Davies', pozycja: 'SO', wiek: 33, mecze_pl: 2 },
+          { nazwa: 'Micky van de Ven', pozycja: 'SO', wiek: 25, mecze_pl: 13 },
+          { nazwa: "Jun'ai Byfield", pozycja: 'SO', wiek: 18, mecze_pl: 0 },
+          { nazwa: 'Xavi Simons', pozycja: 'SPO', wiek: 23, mecze_pl: 0 },
+          { nazwa: 'Conor Gallagher', pozycja: 'DP_SP', wiek: 26, mecze_pl: 11 },
+          { nazwa: 'James Maddison', pozycja: 'SPO', wiek: 30, mecze_pl: 10 },
+          { nazwa: 'Archie Gray', pozycja: 'DP_SP', wiek: 20, mecze_pl: 14 },
+          { nazwa: 'Lucas Bergvall', pozycja: 'DP_SP', wiek: 20, mecze_pl: 7 },
+          { nazwa: 'Sandro Tonali', pozycja: 'DP_SP', wiek: 26, mecze_pl: 13 },
+          { nazwa: 'Mateus Fernandes', pozycja: 'DP_SP', wiek: 22, mecze_pl: 13 },
+          { nazwa: 'Rodrigo Bentancur', pozycja: 'DP_SP', wiek: 29, mecze_pl: 10 },
+          { nazwa: 'Wilson Odobert', pozycja: 'SKR', wiek: 22, mecze_pl: 0 },
+          { nazwa: 'Luca Williams-Barnett', pozycja: 'SKR', wiek: 18, mecze_pl: 7 },
+          { nazwa: 'Richarlison', pozycja: 'N', wiek: 29, mecze_pl: 1 },
+          { nazwa: 'Mathys Tel', pozycja: 'N', wiek: 21, mecze_pl: 9 },
+          { nazwa: 'Sávio', pozycja: 'SKR', wiek: 22, mecze_pl: 5 },
+          { nazwa: 'Dominic Solanke', pozycja: 'N', wiek: 29, mecze_pl: 14 },
+          { nazwa: 'Mohammed Kudus', pozycja: 'SKR', wiek: 26, mecze_pl: 14 },
+          { nazwa: 'Dejan Kulusevski', pozycja: 'SKR', wiek: 26, mecze_pl: 8 },
+          { nazwa: 'Omar Marmoush', pozycja: 'N', wiek: 27, mecze_pl: 14 },
+          { nazwa: 'Mykhailo Mudryk', pozycja: 'SKR', wiek: 25, mecze_pl: 1 },
+        ],
+        kadra_fpl: [],
+        terminarz_i_wyniki: [
+          // Ostatnie 5 potwierdzonych meczów PL (listopad–grudzień 2026) wraz z oficjalnymi skrótami YouTube (Tottenham Hotspur)
+          { kolejka: 11, data: '2026-11-21T15:00:00Z', gospodarz: 'Tottenham Hotspur', gosc: 'Ipswich Town', u_siebie: true, gole_gospodarz: 2, gole_gosc: 0, status: 'zakonczony', skrot_yt: 'https://www.youtube.com/watch?v=-f5rhR4zQiY', skrot_kanal: 'Tottenham Hotspur' },
+          { kolejka: 12, data: '2026-11-29T14:00:00Z', gospodarz: 'Sunderland', gosc: 'Tottenham Hotspur', u_siebie: false, gole_gospodarz: 0, gole_gosc: 2, status: 'zakonczony', skrot_yt: 'https://www.youtube.com/watch?v=-maE2V49pIU', skrot_kanal: 'Tottenham Hotspur' },
+          { kolejka: 13, data: '2026-12-03T20:00:00Z', gospodarz: 'Tottenham Hotspur', gosc: 'Fulham', u_siebie: true, gole_gospodarz: 1, gole_gosc: 1, status: 'zakonczony', skrot_yt: 'https://www.youtube.com/watch?v=OCzxxniQ1Zw', skrot_kanal: 'Tottenham Hotspur' },
+          { kolejka: 14, data: '2026-12-06T16:30:00Z', gospodarz: 'Tottenham Hotspur', gosc: 'Arsenal', u_siebie: true, gole_gospodarz: 1, gole_gosc: 1, status: 'zakonczony', skrot_yt: 'https://www.youtube.com/watch?v=15EVGqfmdN0', skrot_kanal: 'Tottenham Hotspur' },
+          { kolejka: 15, data: '2026-12-14T20:00:00Z', gospodarz: 'Hull City', gosc: 'Tottenham Hotspur', u_siebie: false, gole_gospodarz: 2, gole_gosc: 0, status: 'zakonczony', skrot_yt: 'https://www.youtube.com/watch?v=-H0R6mmfA80', skrot_kanal: 'Tottenham Hotspur' },
+          // Najbliższe 5 potwierdzonych meczów PL (grudzień 2026 – styczeń 2027)
+          { kolejka: 16, data: '2026-12-19T17:30:00Z', gospodarz: 'Liverpool', gosc: 'Tottenham Hotspur', u_siebie: false, gole_gospodarz: null, gole_gosc: null, status: 'zaplanowany' },
+          { kolejka: 17, data: '2026-12-26T15:00:00Z', gospodarz: 'Tottenham Hotspur', gosc: 'AFC Bournemouth', u_siebie: true, gole_gospodarz: null, gole_gosc: null, status: 'zaplanowany' },
+          { kolejka: 18, data: '2026-12-29T19:30:00Z', gospodarz: 'Tottenham Hotspur', gosc: 'Brighton & Hove Albion', u_siebie: true, gole_gospodarz: null, gole_gosc: null, status: 'zaplanowany' },
+          { kolejka: 19, data: '2027-01-03T16:30:00Z', gospodarz: 'Manchester City', gosc: 'Tottenham Hotspur', u_siebie: false, gole_gospodarz: null, gole_gosc: null, status: 'zaplanowany' },
+          { kolejka: 20, data: '2027-01-06T19:30:00Z', gospodarz: 'Fulham', gosc: 'Tottenham Hotspur', u_siebie: false, gole_gospodarz: null, gole_gosc: null, status: 'zaplanowany' },
+        ],
+        // Potwierdzone statystyki sezonowe Premier League 2026/27 (po 15. kolejce, FBref) używane w Rankingu do czasu podpięcia API-Football
+        statystyki_sezonu_fbref: [
+          { nazwa: 'Antonín Kinský', pozycja: 'BR', mecze: 15, minuty: 1350, gole: 0, asysty: 0, strzaly_celne: 0, strzaly_niecelne: 0, obrony: 37, czyste_konta: 6, wpuszczone_gole: 15, zolte: 0, czerwone: 0 },
+          { nazwa: 'Jan Paul van Hecke', pozycja: 'SO', mecze: 14, minuty: 1215, gole: 2, asysty: 0, strzaly_celne: 5, strzaly_niecelne: 9, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 3, czerwone: 0 },
+          { nazwa: 'Sandro Tonali', pozycja: 'DP_SP', mecze: 13, minuty: 1145, gole: 0, asysty: 1, strzaly_celne: 3, strzaly_niecelne: 16, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 2, czerwone: 0 },
+          { nazwa: 'Micky van de Ven', pozycja: 'SO', mecze: 13, minuty: 1097, gole: 0, asysty: 0, strzaly_celne: 1, strzaly_niecelne: 6, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 4, czerwone: 0 },
+          { nazwa: 'Archie Gray', pozycja: 'DP_SP', mecze: 14, minuty: 974, gole: 1, asysty: 0, strzaly_celne: 2, strzaly_niecelne: 6, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 2, czerwone: 0 },
+          { nazwa: 'Andy Robertson', pozycja: 'BO', mecze: 14, minuty: 944, gole: 0, asysty: 4, strzaly_celne: 3, strzaly_niecelne: 2, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Mohammed Kudus', pozycja: 'SKR', mecze: 14, minuty: 925, gole: 1, asysty: 3, strzaly_celne: 4, strzaly_niecelne: 16, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 1, czerwone: 0 },
+          { nazwa: 'Omar Marmoush', pozycja: 'N', mecze: 14, minuty: 847, gole: 1, asysty: 1, strzaly_celne: 6, strzaly_niecelne: 17, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Dominic Solanke', pozycja: 'N', mecze: 14, minuty: 825, gole: 2, asysty: 1, strzaly_celne: 10, strzaly_niecelne: 15, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 1, czerwone: 0 },
+          { nazwa: 'Mateus Fernandes', pozycja: 'DP_SP', mecze: 13, minuty: 696, gole: 0, asysty: 0, strzaly_celne: 2, strzaly_niecelne: 10, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 3, czerwone: 0 },
+          { nazwa: 'Rodrigo Bentancur', pozycja: 'DP_SP', mecze: 10, minuty: 678, gole: 0, asysty: 0, strzaly_celne: 2, strzaly_niecelne: 4, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 2, czerwone: 1 },
+          { nazwa: 'Pedro Porro', pozycja: 'BO', mecze: 10, minuty: 648, gole: 0, asysty: 1, strzaly_celne: 2, strzaly_niecelne: 17, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 2, czerwone: 0 },
+          { nazwa: 'Mathys Tel', pozycja: 'N', mecze: 9, minuty: 498, gole: 1, asysty: 0, strzaly_celne: 2, strzaly_niecelne: 14, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'James Maddison', pozycja: 'SPO', mecze: 10, minuty: 479, gole: 3, asysty: 0, strzaly_celne: 7, strzaly_niecelne: 9, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 2, czerwone: 0 },
+          { nazwa: 'Conor Gallagher', pozycja: 'DP_SP', mecze: 11, minuty: 476, gole: 1, asysty: 0, strzaly_celne: 4, strzaly_niecelne: 6, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 3, czerwone: 0 },
+          { nazwa: 'Marcos Senesi', pozycja: 'SO', mecze: 5, minuty: 358, gole: 0, asysty: 0, strzaly_celne: 0, strzaly_niecelne: 0, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 1, czerwone: 0 },
+          { nazwa: 'Sávio', pozycja: 'SKR', mecze: 5, minuty: 356, gole: 0, asysty: 0, strzaly_celne: 3, strzaly_niecelne: 6, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Destiny Udogie', pozycja: 'BO', mecze: 9, minuty: 346, gole: 0, asysty: 0, strzaly_celne: 0, strzaly_niecelne: 0, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 1, czerwone: 0 },
+          { nazwa: 'Luca Williams-Barnett', pozycja: 'SKR', mecze: 7, minuty: 343, gole: 1, asysty: 1, strzaly_celne: 5, strzaly_niecelne: 4, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 1, czerwone: 0 },
+          { nazwa: 'Lucas Bergvall', pozycja: 'DP_SP', mecze: 7, minuty: 237, gole: 1, asysty: 0, strzaly_celne: 2, strzaly_niecelne: 1, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Tosin Adarabioyo', pozycja: 'SO', mecze: 3, minuty: 121, gole: 0, asysty: 0, strzaly_celne: 0, strzaly_niecelne: 1, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Dejan Kulusevski', pozycja: 'SKR', mecze: 8, minuty: 81, gole: 0, asysty: 0, strzaly_celne: 1, strzaly_niecelne: 1, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+          { nazwa: 'Ben Davies', pozycja: 'SO', mecze: 2, minuty: 24, gole: 1, asysty: 0, strzaly_celne: 1, strzaly_niecelne: 0, obrony: 0, czyste_konta: 0, wpuszczone_gole: 0, zolte: 0, czerwone: 0 },
+        ],
+        historia_meczow_szczegolowa: [
+          {
+            id_meczu: 'base-hull-2026-12-14',
+            data: '2026-12-14T20:00:00Z',
+            gospodarz: 'Hull City',
+            gosc: 'Tottenham Hotspur',
+            gole_gospodarz: 2,
+            gole_gosc: 0,
+            formacja: '4-2-3-1',
+            trener: 'Roberto De Zerbi',
+            sklad_xi: [
+              { id: 'k', nazwa: 'Antonín Kinský', numer: 31, wiek: 23, pozycja: 'BR', siatka_boiska: '1:1', statystyki: null, algorytm: null },
+              { id: 'rob', nazwa: 'Andy Robertson', numer: 3, wiek: 32, pozycja: 'BO', siatka_boiska: '2:1', statystyki: null, algorytm: null },
+              { id: 'vdv', nazwa: 'Micky van de Ven', numer: 37, wiek: 25, pozycja: 'SO', siatka_boiska: '2:2', statystyki: null, algorytm: null },
+              { id: 'ada', nazwa: 'Tosin Adarabioyo', numer: 4, wiek: 29, pozycja: 'SO', siatka_boiska: '2:3', statystyki: null, algorytm: null },
+              { id: 'por', nazwa: 'Pedro Porro', numer: 23, wiek: 27, pozycja: 'BO', siatka_boiska: '2:4', statystyki: null, algorytm: null },
+              { id: 'ben', nazwa: 'Rodrigo Bentancur', numer: 30, wiek: 29, pozycja: 'DP_SP', siatka_boiska: '3:1', statystyki: null, algorytm: null },
+              { id: 'gra', nazwa: 'Archie Gray', numer: 14, wiek: 20, pozycja: 'DP_SP', siatka_boiska: '3:2', statystyki: null, algorytm: null },
+              { id: 'kud', nazwa: 'Mohammed Kudus', numer: 20, wiek: 26, pozycja: 'SKR', siatka_boiska: '4:1', statystyki: null, algorytm: null },
+              { id: 'mad', nazwa: 'James Maddison', numer: 10, wiek: 30, pozycja: 'SPO', siatka_boiska: '4:2', statystyki: null, algorytm: null },
+              { id: 'wb', nazwa: 'Luca Williams-Barnett', numer: 68, wiek: 18, pozycja: 'SKR', siatka_boiska: '4:3', statystyki: null, algorytm: null },
+              { id: 'sol', nazwa: 'Dominic Solanke', numer: 19, wiek: 29, pozycja: 'N', siatka_boiska: '5:1', statystyki: null, algorytm: null },
+            ],
+            rezerwowi: [
+              { id: 'sen', nazwa: 'Marcos Senesi', numer: 5, wiek: 29, pozycja: 'SO', minuta_wejscia: 46, zagral: true, statystyki: null, algorytm: null },
+              { id: 'udo', nazwa: 'Destiny Udogie', numer: 13, wiek: 24, pozycja: 'BO', minuta_wejscia: 71, zagral: true, statystyki: null, algorytm: null },
+              { id: 'tel', nazwa: 'Mathys Tel', numer: 11, wiek: 21, pozycja: 'SKR', minuta_wejscia: 72, zagral: true, statystyki: null, algorytm: null },
+              { id: 'kul', nazwa: 'Dejan Kulusevski', numer: 21, wiek: 26, pozycja: 'DP_SP', minuta_wejscia: 80, zagral: true, statystyki: null, algorytm: null },
+              { id: 'mar', nazwa: 'Omar Marmoush', numer: 22, wiek: 27, pozycja: 'N', minuta_wejscia: 80, zagral: true, statystyki: null, algorytm: null },
+              { id: 'gun', nazwa: 'Luca Gunter', numer: 46, wiek: 21, pozycja: 'BR', minuta_wejscia: null, zagral: false, statystyki: null, algorytm: null },
+              { id: 'gal', nazwa: 'Conor Gallagher', numer: 8, wiek: 26, pozycja: 'DP_SP', minuta_wejscia: null, zagral: false, statystyki: null, algorytm: null },
+              { id: 'ber', nazwa: 'Lucas Bergvall', numer: 15, wiek: 20, pozycja: 'DP_SP', minuta_wejscia: null, zagral: false, statystyki: null, algorytm: null },
+              { id: 'fer', nazwa: 'Mateus Fernandes', numer: 18, wiek: 22, pozycja: 'DP_SP', minuta_wejscia: null, zagral: false, statystyki: null, algorytm: null },
+            ],
+          },
+        ],
+        ranking_pozytywy_vs_bledy: [],
+      },
+      akademia_u21: {
+        // Pełna oficjalna kadra Tottenham Hotspur U21 2026/27 (w tym gracze występujący także w 1. zespole)
+        kadra_bazowa: [
+          { nazwa: 'Samual Archer', pozycja: 'BR', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Carey Bloedorn', pozycja: 'BR', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'Jacob Knightbridge', pozycja: 'BR', wiek: 22, mecze_pl: 0 },
+          { nazwa: 'Aaron Maguire', pozycja: 'BR', wiek: 22, mecze_pl: 0 },
+          { nazwa: 'Dylan Thompson', pozycja: 'BR', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Maxwell Adedeji', pozycja: 'SO', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Harry Byrne', pozycja: 'SO', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Alfie Dorrington', pozycja: 'SO', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'Luca Furnell-Gill', pozycja: 'SO', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Malachi Hardy', pozycja: 'SO', wiek: 18, mecze_pl: 0 },
+          { nazwa: 'Maeson King', pozycja: 'BO', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'James Rowswell', pozycja: 'BO', wiek: 20, mecze_pl: 0 },
+          { nazwa: "Jun'ai Byfield", pozycja: 'SO', wiek: 18, mecze_pl: 0 },
+          { nazwa: 'Dan Batty', pozycja: 'DP_SP', wiek: 20, mecze_pl: 0 },
+          { nazwa: 'Tye Hall', pozycja: 'DP_SP', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Tyrese Hall', pozycja: 'DP_SP', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'Rio Kyerematen', pozycja: 'DP_SP', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'Max McFadden', pozycja: 'DP_SP', wiek: 21, mecze_pl: 0 },
+          { nazwa: 'Callum Olusesi', pozycja: 'DP_SP', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Cole Ramsey', pozycja: 'DP_SP', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Luca Williams-Barnett', pozycja: 'SKR', wiek: 18, mecze_pl: 7 },
+          { nazwa: 'Miracle Adewole', pozycja: 'SKR', wiek: null, mecze_pl: 0 },
+          { nazwa: 'Reiss Elliott-Parris', pozycja: 'N', wiek: 18, mecze_pl: 0 },
+          { nazwa: 'George Feeney', pozycja: 'N', wiek: 18, mecze_pl: 0 },
+          { nazwa: 'Ellis Lehane', pozycja: 'N', wiek: null, mecze_pl: 0 },
+          { nazwa: 'Ronny Moncur', pozycja: 'SKR', wiek: 19, mecze_pl: 0 },
+          { nazwa: 'Elisha Sowunmi', pozycja: 'SKR', wiek: null, mecze_pl: 0 },
+        ],
+        mecze: [],
+      },
+    };
+
+    // =========================================================================
+    // 3. STAN APLIKACJI
+    // =========================================================================
+    let aktualneDane = DANE_BAZOWE;
+    let wybranyMeczIndex = 0;
+    let wybranyZawodnikId = null;
+    let aktywnyFiltrRankingu = 'ALL';
+    let wybranyZawodnikRankingu = null;
+
+    // =========================================================================
+    // 4. FUNKCJE POMOCNICZE (KOLORY OCEN, FORMATOWANIE, KOSZULKI SVG)
+    // =========================================================================
+
+    // Kolorowanie oceny: < 4.5 czerwony, 4.5–6.49 bursztynowy, 6.5–7.99 zielony, >= 8.0 niebieski
+    function kolorOcenyKlasy(ocena) {
+      if (ocena === null || ocena === undefined || isNaN(Number(ocena))) {
+        return 'bg-slate-200 text-slate-600';
+      }
+      const val = Number(ocena);
+      if (val < 4.5) return 'bg-red-600 text-white';
+      if (val >= 8.0) return 'bg-blue-600 text-white';
+      if (val >= 6.5) return 'bg-emerald-600 text-white';
+      return 'bg-amber-500 text-white';
+    }
+
+    function formatujOceneBadge(ocena, dek = 1) {
+      if (ocena === null || ocena === undefined || isNaN(Number(ocena))) {
+        return `<span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-500">&mdash;</span>`;
+      }
+      return `<span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${kolorOcenyKlasy(ocena)}">${Number(ocena).toFixed(dek)}</span>`;
+    }
+
+    function formatujDate(isoString) {
+      if (!isoString) return '—';
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
+      return d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatujGodzine(isoString) {
+      if (!isoString) return '';
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function pobierzInicjaly(nazwa) {
+      if (!nazwa) return 'HS';
+      const slowa = nazwa.trim().split(/\s+/);
+      if (slowa.length === 1) return slowa[0].substring(0, 2).toUpperCase();
+      return (slowa[0][0] + slowa[slowa.length - 1][0]).toUpperCase();
+    }
+
+    function pobierzNazwisko(nazwa) {
+      if (!nazwa) return '';
+      const slowa = nazwa.trim().split(/\s+/);
+      return slowa[slowa.length - 1];
+    }
+
+    // Wyciąga 1 najlepszą cechę zawodnika na podstawie jego pozytywów z algorytmu
+    function pobierzNajlepszaCeche(gracz) {
+      if (!gracz || !gracz.algorytm || !Array.isArray(gracz.algorytm.pozytywy_lista)) return null;
+      const wazne = gracz.algorytm.pozytywy_lista.filter(item => !czyZdarzenieZerowe(item));
+      if (wazne.length === 0) return null;
+      // Zwracamy pierwszą (najważniejszą) cechę w skróconej formie
+      return wazne[0];
+    }
+
+    // Filtruje wpisy, które reprezentują brak zdarzenia (0 lub 0/0)
+    function czyZdarzenieZerowe(tekst) {
+      if (!tekst) return true;
+      const t = String(tekst).trim();
+      return /:\s*0(\/0)?(\s|$|%)/.test(t) || /\b0\/0\b/.test(t);
+    }
+
+    function stworzKoszulkeSVG(pozycja, nazwa, numer, rozmiarKlasy = 'w-10 h-10') {
+      const czyBramkarz = pozycja === 'BR' || pozycja === 'G';
+      const wypelnienie = czyBramkarz ? '#FACC15' : '#FFFFFF';
+      const obrys = czyBramkarz ? '#854D0E' : '#132257';
+      const etykieta = numer ? String(numer) : pobierzInicjaly(nazwa);
+
+      return `
+        <div class="avatar-ring relative ${rozmiarKlasy} rounded-xl flex items-center justify-center shrink-0" title="${nazwa}">
+          <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10L10 18L15 30L21 26V54H43V26L49 30L54 18L42 10C39 14 25 14 22 10Z"
+              fill="${wypelnienie}" stroke="${obrys}" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M22 10C25 15 39 15 42 10L39 8C36 11.5 28 11.5 25 8L22 10Z" fill="#132257"/>
+            <text x="32" y="40" text-anchor="middle" fill="#132257" font-family="Inter, sans-serif" font-weight="800" font-size="${etykieta.length > 2 ? '13' : '16'}">${etykieta}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. AUTOMATYCZNE ŁADOWANIE I ODŚWIEŻANIE ./data.json
+    // =========================================================================
+    async function zaladujDane() {
+      try {
+        const odpowiedz = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!odpowiedz.ok) throw new Error(`HTTP ${odpowiedz.status}`);
+        const json = await odpowiedz.json();
+
+        const historia = (json.pierwsza_druzyna?.historia_meczow_szczegolowa?.length > 0)
+          ? json.pierwsza_druzyna.historia_meczow_szczegolowa
+          : DANE_BAZOWE.pierwsza_druzyna.historia_meczow_szczegolowa;
+
+        aktualneDane = {
+          tryb_bazowy: false,
+          ostatnia_aktualizacja_utc: json.ostatnia_aktualizacja_utc || 'Aktualne',
+          autor: json.autor || 'Tymoteusz Pachura',
+          trener: json.trener || 'Roberto De Zerbi',
+          zrodla: json.zrodla || DANE_BAZOWE.zrodla,
+          pierwsza_druzyna: {
+            tabela_pl: (json.pierwsza_druzyna?.tabela_pl?.length > 0) ? json.pierwsza_druzyna.tabela_pl : TABELA_PL_BAZOWA,
+            kadra_oficjalna: DANE_BAZOWE.pierwsza_druzyna.kadra_oficjalna,
+            statystyki_sezonu_fbref: DANE_BAZOWE.pierwsza_druzyna.statystyki_sezonu_fbref,
+            kadra_fpl: json.pierwsza_druzyna?.kadra_fpl || [],
+            terminarz_i_wyniki: (json.pierwsza_druzyna?.terminarz_i_wyniki?.length > 0)
+              ? json.pierwsza_druzyna.terminarz_i_wyniki
+              : DANE_BAZOWE.pierwsza_druzyna.terminarz_i_wyniki,
+            historia_meczow_szczegolowa: historia,
+            ranking_pozytywy_vs_bledy: json.pierwsza_druzyna?.ranking_pozytywy_vs_bledy || [],
+          },
+          akademia_u21: {
+            kadra_bazowa: DANE_BAZOWE.akademia_u21.kadra_bazowa,
+            mecze: json.akademia_u21?.mecze || [],
+          },
+        };
+      } catch (blad) {
+        aktualneDane = DANE_BAZOWE;
+      } finally {
+        renderujWszystko();
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDEROWANIE WSZYSTKICH SEKCJI
+    // =========================================================================
+    function renderujWszystko() {
+      renderujStopke();
+      renderujStroneGlowna();
+      renderujHistorieMeczow();
+      renderujRanking();
+      renderujAkademieU21();
+      renderujKadre();
+    }
+
+    function renderujStopke() {
+      const footerTime = document.getElementById('footer-timestamp');
+      const footerSources = document.getElementById('footer-sources');
+      footerTime.textContent = `Ostatnia aktualizacja: ${aktualneDane.ostatnia_aktualizacja_utc} • Automatyczne odświeżanie co 5 min`;
+
+      const z = aktualneDane.zrodla || {};
+      footerSources.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full border ${z.fpl_api ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300' : 'bg-white/5 border-white/10 text-slate-400'}">
+          FPL API: ${z.fpl_api ? 'Aktywne' : 'Tryb bazowy'}
+        </span>
+        <span class="px-2.5 py-1 rounded-full border ${z.api_football ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300' : 'bg-white/5 border-white/10 text-slate-400'}">
+          API-Football: ${z.api_football ? 'Aktywne' : 'Niepodpięte'}
+        </span>
+      `;
+    }
+
+    // --- ZAKŁADKA 1: PIERWSZA XI (STRONA GŁÓWNA) ---
+    function znajdzMotmDlaMeczu(mecz) {
+      const historia = aktualneDane.pierwsza_druzyna.historia_meczow_szczegolowa || [];
+      const dopasowany = historia.find(h =>
+        (h.data && mecz.data && h.data.slice(0, 10) === mecz.data.slice(0, 10)) ||
+        (h.gospodarz === mecz.gospodarz && h.gosc === mecz.gosc)
+      );
+      if (!dopasowany || !dopasowany.sklad_xi) return null;
+
+      let najlepszy = null;
+      const wszyscyGracze = [...(dopasowany.sklad_xi || []), ...(dopasowany.rezerwowi || [])];
+      wszyscyGracze.forEach(p => {
+        const ocena = p.algorytm?.ocena;
+        if (ocena !== null && ocena !== undefined && (!najlepszy || ocena > najlepszy.ocena)) {
+          najlepszy = { nazwa: p.nazwa, ocena };
+        }
+      });
+      return najlepszy;
+    }
+
+    function wynikDlaSpurs(mecz) {
+      const czyDom = mecz.u_siebie !== undefined
+        ? mecz.u_siebie
+        : (mecz.gospodarz || '').toLowerCase().includes('tottenham');
+      const gSpurs = czyDom ? mecz.gole_gospodarz : mecz.gole_gosc;
+      const gRywal = czyDom ? mecz.gole_gosc : mecz.gole_gospodarz;
+      const rywal = czyDom ? mecz.gosc : mecz.gospodarz;
+
+      if (gSpurs === null || gRywal === null) return { kod: '?', kolorKarty: 'border-spurs-border bg-spurs-surface', badge: 'bg-slate-400 text-white', rywal, czyDom, gSpurs, gRywal };
+      if (gSpurs > gRywal) return { kod: 'W', kolorKarty: 'border-emerald-300 bg-emerald-50/70', badge: 'bg-emerald-600 text-white', rywal, czyDom, gSpurs, gRywal };
+      if (gSpurs < gRywal) return { kod: 'P', kolorKarty: 'border-red-300 bg-red-50/70', badge: 'bg-red-600 text-white', rywal, czyDom, gSpurs, gRywal };
+      return { kod: 'R', kolorKarty: 'border-amber-300 bg-amber-50/70', badge: 'bg-amber-500 text-white', rywal, czyDom, gSpurs, gRywal };
+    }
+
+    // Dopasowuje zweryfikowany link YouTube do skrótu meczu (z obiektu meczu lub z bazy)
+    function znajdzSkrotYouTube(mecz) {
+      if (mecz.skrot_yt) return { url: mecz.skrot_yt, kanal: mecz.skrot_kanal || 'YouTube' };
+      const bazaMecz = (DANE_BAZOWE.pierwsza_druzyna.terminarz_i_wyniki || []).find(b =>
+        b.skrot_yt && (
+          (b.data && mecz.data && b.data.slice(0, 10) === mecz.data.slice(0, 10)) ||
+          (b.gospodarz === mecz.gospodarz && b.gosc === mecz.gosc)
+        )
+      );
+      return bazaMecz ? { url: bazaMecz.skrot_yt, kanal: bazaMecz.skrot_kanal || 'Tottenham Hotspur' } : null;
+    }
+
+    function renderujStroneGlowna() {
+      const mecze = aktualneDane.pierwsza_druzyna.terminarz_i_wyniki || [];
+      const ostatnie5 = mecze.filter(m => m.status === 'zakonczony' || m.status === 'live').slice(-5);
+      const najblizsze5 = mecze.filter(m => m.status === 'zaplanowany').slice(0, 5);
+
+      // 1. Ostatnie 5 meczów w 5 kafelkach + Man of the Match + Skrót YouTube
+      document.getElementById('last-five-grid').innerHTML = ostatnie5.map(m => {
+        const w = wynikDlaSpurs(m);
+        const motm = znajdzMotmDlaMeczu(m);
+        const skrot = znajdzSkrotYouTube(m);
+        return `
+          <div class="rounded-xl border ${w.kolorKarty} p-3.5 flex flex-col justify-between gap-2.5 text-center transition hover:shadow-sm">
+            <div class="flex items-center justify-between gap-1 text-[11px] font-semibold text-spurs-slate">
+              <span>${formatujDate(m.data)}</span>
+              <span class="px-2 py-0.5 rounded-md font-extrabold text-[10px] ${w.badge}">${w.kod}</span>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-slate-600">vs ${w.rywal}</div>
+              <div class="text-2xl font-black text-spurs-navy mt-0.5">${m.gole_gospodarz ?? '–'} : ${m.gole_gosc ?? '–'}</div>
+            </div>
+            <div class="pt-2 border-t border-black/10 text-[11px] space-y-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider font-bold text-spurs-slate">Man of the Match</div>
+                ${motm
+                  ? `<div class="mt-1 flex items-center justify-center gap-1.5 font-bold text-spurs-navy">
+                       <span class="truncate">${pobierzNazwisko(motm.nazwa)}</span>
+                       ${formatujOceneBadge(motm.ocena, 1)}
+                     </div>`
+                  : `<div class="mt-0.5 text-slate-500 font-medium">Oczekuje na oceny</div>`
+                }
+              </div>
+              ${skrot ? `
+                <a href="${skrot.url}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-lg bg-white/90 hover:bg-white border border-black/10 text-[11px] font-bold text-red-600 transition shadow-xs">
+                  <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                  </svg>
+                  <span>Skrót (${skrot.kanal})</span>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Terminarz na 5 meczów do przodu
+      document.getElementById('upcoming-five-grid').innerHTML = najblizsze5.map(m => {
+        const czyDom = m.u_siebie !== undefined ? m.u_siebie : (m.gospodarz || '').toLowerCase().includes('tottenham');
+        const rywal = czyDom ? m.gosc : m.gospodarz;
+        return `
+          <div class="rounded-xl bg-spurs-surface border border-spurs-border p-3.5 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between text-[11px] text-spurs-slate font-semibold">
+              <span>MW ${m.kolejka || '—'}</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-spurs-border text-spurs-navy font-bold">${czyDom ? 'DOM' : 'WYJAZD'}</span>
+            </div>
+            <div class="font-extrabold text-sm text-spurs-navy leading-snug">${rywal}</div>
+            <div class="text-xs text-spurs-slate font-medium">
+              ${formatujDate(m.data)} ${formatujGodzine(m.data) ? '&bull; ' + formatujGodzine(m.data) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Pełna tabela Premier League
+      const tabela = aktualneDane.pierwsza_druzyna.tabela_pl || TABELA_PL_BAZOWA;
+      document.getElementById('pl-standings-container').innerHTML = `
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-spurs-surface text-[11px] uppercase text-spurs-slate font-bold border-b border-spurs-border">
+            <tr>
+              <th class="px-4 py-3 w-12 text-center">#</th>
+              <th class="px-3 py-3">Drużyna</th>
+              <th class="px-2.5 py-3 text-center">M</th>
+              <th class="px-2.5 py-3 text-center">W</th>
+              <th class="px-2.5 py-3 text-center">R</th>
+              <th class="px-2.5 py-3 text-center">P</th>
+              <th class="px-2.5 py-3 text-center hidden sm:table-cell">Bramki</th>
+              <th class="px-2.5 py-3 text-center">+/-</th>
+              <th class="px-4 py-3 text-right">Pkt</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-spurs-border/70">
+            ${tabela.map(row => {
+              const czySpurs = row.druzyna.toLowerCase().includes('tottenham');
+              let strefaKolor = 'border-l-4 border-l-transparent';
+              let strefaTlo = czySpurs ? 'bg-spurs-navy/10' : 'hover:bg-slate-50';
+              let strefaKropka = '';
+              if (row.poz <= 4) {
+                strefaKolor = 'border-l-4 border-l-blue-600';
+                strefaTlo = 'bg-blue-50/70 hover:bg-blue-100/60';
+                strefaKropka = 'text-blue-700';
+              } else if (row.poz === 5) {
+                strefaKolor = 'border-l-4 border-l-orange-500';
+                strefaTlo = 'bg-orange-50/75 hover:bg-orange-100/60';
+                strefaKropka = 'text-orange-600';
+              } else if (row.poz === 6) {
+                strefaKolor = 'border-l-4 border-l-emerald-600';
+                strefaTlo = 'bg-emerald-50/70 hover:bg-emerald-100/60';
+                strefaKropka = 'text-emerald-700';
+              } else if (row.poz >= 18) {
+                strefaKolor = 'border-l-4 border-l-red-600';
+                strefaTlo = 'bg-red-50/75 hover:bg-red-100/60';
+                strefaKropka = 'text-red-700';
+              }
+
+              return `
+                <tr class="${strefaKolor} ${strefaTlo} ${czySpurs ? 'font-bold ring-1 ring-inset ring-spurs-navy/25' : ''} transition-colors">
+                  <td class="px-4 py-2.5 text-center font-extrabold ${strefaKropka || 'text-slate-700'}">${row.poz}</td>
+                  <td class="px-3 py-2.5 ${czySpurs ? 'text-spurs-navy font-extrabold' : 'text-slate-900 font-semibold'}">
+                    ${row.druzyna}
+                  </td>
+                  <td class="px-2.5 py-2.5 text-center text-slate-700">${row.m}</td>
+                  <td class="px-2.5 py-2.5 text-center text-slate-700">${row.w}</td>
+                  <td class="px-2.5 py-2.5 text-center text-slate-700">${row.r}</td>
+                  <td class="px-2.5 py-2.5 text-center text-slate-700">${row.p}</td>
+                  <td class="px-2.5 py-2.5 text-center text-slate-600 hidden sm:table-cell">${row.gz}:${row.gs}</td>
+                  <td class="px-2.5 py-2.5 text-center font-semibold ${row.bilans > 0 ? 'text-emerald-700' : row.bilans < 0 ? 'text-red-600' : 'text-slate-600'}">
+                    ${row.bilans > 0 ? '+' : ''}${row.bilans}
+                  </td>
+                  <td class="px-4 py-2.5 text-right font-extrabold text-spurs-navy">${row.pkt}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // --- ZAKŁADKA 2: HISTORIA MECZÓW & BOISKO ---
+    function renderujHistorieMeczow() {
+      const mecze = aktualneDane.pierwsza_druzyna.historia_meczow_szczegolowa;
+      if (!mecze || mecze.length === 0) return;
+      if (wybranyMeczIndex >= mecze.length) wybranyMeczIndex = 0;
+
+      document.getElementById('match-selector').innerHTML = mecze.map((m, idx) => {
+        const aktywny = idx === wybranyMeczIndex;
+        return `
+          <button type="button" onclick="wybierzMecz(${idx})"
+            class="shrink-0 px-3.5 py-2 rounded-xl border text-left transition cursor-pointer ${
+              aktywny
+                ? 'bg-spurs-navy text-white border-spurs-navy shadow-sm'
+                : 'bg-spurs-surface text-slate-800 border-spurs-border hover:bg-slate-100'
+            }">
+            <div class="text-[11px] ${aktywny ? 'text-slate-300' : 'text-spurs-slate'}">${formatujDate(m.data)} &bull; ${m.formacja || 'XI'}</div>
+            <div class="text-xs font-bold mt-0.5">${m.gospodarz} ${m.gole_gospodarz ?? '–'}:${m.gole_gosc ?? '–'} ${m.gosc}</div>
+          </button>
+        `;
+      }).join('');
+
+      const mecz = mecze[wybranyMeczIndex];
+      document.getElementById('match-header-card').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Premier League &bull; ${formatujDate(mecz.data)}</div>
+            <div class="text-2xl sm:text-3xl font-extrabold mt-1">
+              ${mecz.gospodarz} <span class="mx-2 px-3 py-0.5 rounded-lg bg-white/15">${mecz.gole_gospodarz ?? '–'} : ${mecz.gole_gosc ?? '–'}</span> ${mecz.gosc}
+            </div>
+          </div>
+          <div class="text-xs bg-white/10 rounded-xl px-4 py-2.5 self-start sm:self-center">
+            Formacja: <strong class="text-white">${mecz.formacja || 'Brak danych'}</strong>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('pitch-formation-title').textContent = `Ustawienie taktyczne: ${mecz.formacja || 'Wyjściowa XI'}`;
+      document.getElementById('pitch-coach-badge').textContent = `Trener: ${mecz.trener || aktualneDane.trener}`;
+
+      const sklad = mecz.sklad_xi || [];
+      const rezerwowi = mecz.rezerwowi || [];
+      const wszyscy = [...sklad, ...rezerwowi];
+      if (!wybranyZawodnikId || !wszyscy.some(p => String(p.id) === String(wybranyZawodnikId))) {
+        wybranyZawodnikId = sklad.length > 0 ? sklad[0].id : null;
+      }
+
+      renderujBoisko(sklad);
+      renderujRezerwowych(rezerwowi);
+      renderujInspektoraZawodnika(wszyscy);
+    }
+
+    function wybierzMecz(index) {
+      wybranyMeczIndex = index;
+      wybranyZawodnikId = null;
+      renderujHistorieMeczow();
+    }
+
+    function wybierzZawodnika(id) {
+      wybranyZawodnikId = id;
+      const mecz = aktualneDane.pierwsza_druzyna.historia_meczow_szczegolowa[wybranyMeczIndex];
+      if (!mecz) return;
+      const sklad = mecz.sklad_xi || [];
+      const rezerwowi = mecz.rezerwowi || [];
+      renderujBoisko(sklad);
+      renderujRezerwowych(rezerwowi);
+      renderujInspektoraZawodnika([...sklad, ...rezerwowi]);
+    }
+
+    function renderujBoisko(sklad) {
+      const layer = document.getElementById('pitch-players-layer');
+      if (!sklad.length) {
+        layer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-white text-sm font-semibold">Brak składu dla tego meczu.</div>';
+        return;
+      }
+
+      const wierszeMap = {};
+      sklad.forEach((gracz, idx) => {
+        let wiersz = 1;
+        let kolumna = idx + 1;
+        if (gracz.siatka_boiska && String(gracz.siatka_boiska).includes(':')) {
+          const [r, c] = String(gracz.siatka_boiska).split(':').map(Number);
+          wiersz = r || 1;
+          kolumna = c || 1;
+        }
+        if (!wierszeMap[wiersz]) wierszeMap[wiersz] = [];
+        wierszeMap[wiersz].push({ gracz, kolumna });
+      });
+
+      const posortowaneWiersze = Object.keys(wierszeMap).map(Number).sort((a, b) => a - b);
+      const liczbaWierszy = posortowaneWiersze.length;
+
+      let html = '';
+      posortowaneWiersze.forEach((nrWiersza, idxWiersza) => {
+        const graczeWWierszu = wierszeMap[nrWiersza].sort((a, b) => a.kolumna - b.kolumna);
+        const y = liczbaWierszy === 1 ? 50 : 88 - (idxWiersza / (liczbaWierszy - 1)) * 74;
+        const ilu = graczeWWierszu.length;
+
+        graczeWWierszu.forEach(({ gracz }, idxKol) => {
+          const x = ilu === 1 ? 50 : (ilu === 2 ? (idxKol === 0 ? 34 : 66) : 14 + (idxKol / (ilu - 1)) * 72);
+          const aktywny = String(gracz.id) === String(wybranyZawodnikId);
+          const ocenaVal = gracz.algorytm?.ocena ?? null;
+          const najlepszaCecha = pobierzNajlepszaCeche(gracz);
+
+          html += `
+            <button type="button" onclick="wybierzZawodnika('${gracz.id}')"
+              style="left: ${x}%; top: ${y}%; transform: translate(-50%, -50%);"
+              class="player-node absolute flex flex-col items-center cursor-pointer focus:outline-none ${aktywny ? 'active-node z-20' : 'z-10'}">
+              ${stworzKoszulkeSVG(gracz.pozycja, gracz.nazwa, gracz.numer, 'w-11 h-11 sm:w-12 sm:h-12')}
+              <div class="mt-0.5 px-2 py-0.5 rounded-md bg-spurs-deep/90 text-white text-[10px] sm:text-[11px] font-bold whitespace-nowrap shadow">
+                ${pobierzNazwisko(gracz.nazwa)}
+              </div>
+              <div class="mt-0.5 flex items-center gap-1">
+                <span class="px-1.5 py-0.2 rounded bg-white/95 text-spurs-navy text-[9px] font-extrabold">${NAZWY_POZYCJI[gracz.pozycja] || gracz.pozycja}</span>
+                ${ocenaVal !== null ? `<span class="px-1.5 py-0.2 rounded ${kolorOcenyKlasy(ocenaVal)} text-[9px] font-extrabold">${Number(ocenaVal).toFixed(1)}</span>` : ''}
+              </div>
+              ${najlepszaCecha ? `<div class="mt-0.5 max-w-[110px] truncate px-1.5 py-0.2 rounded bg-emerald-950/85 text-emerald-200 text-[8.5px] font-semibold">${najlepszaCecha}</div>` : ''}
+            </button>
+          `;
+        });
+      });
+
+      layer.innerHTML = html;
+    }
+
+    function renderujRezerwowych(rezerwowi) {
+      const subsLayer = document.getElementById('pitch-subs-layer');
+      const countBadge = document.getElementById('subs-count-badge');
+      if (!subsLayer) return;
+
+      countBadge.textContent = `${rezerwowi.length} zawodników`;
+
+      if (!rezerwowi.length) {
+        subsLayer.innerHTML = '<div class="text-xs text-spurs-slate">Brak danych o ławce rezerwowych dla tego meczu.</div>';
+        return;
+      }
+
+      const weszli = rezerwowi.filter(r => r.zagral || r.minuta_wejscia);
+      const niewykorzystani = rezerwowi.filter(r => !r.zagral && !r.minuta_wejscia);
+
+      let html = '';
+
+      if (weszli.length > 0) {
+        html += `
+          <div class="text-[11px] font-bold text-spurs-slate">Zmiany (weszli na boisko):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${weszli.map(r => {
+              const aktywny = String(r.id) === String(wybranyZawodnikId);
+              const ocenaVal = r.algorytm?.ocena ?? null;
+              const najlepszaCecha = pobierzNajlepszaCeche(r);
+              return `
+                <button type="button" onclick="wybierzZawodnika('${r.id}')"
+                  class="flex items-center justify-between gap-2 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    aktywny
+                      ? 'bg-spurs-navy/5 border-spurs-navy ring-1 ring-spurs-navy'
+                      : 'bg-spurs-surface/70 border-spurs-border hover:bg-slate-100'
+                  }">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${stworzKoszulkeSVG(r.pozycja, r.nazwa, r.numer, 'w-8 h-8')}
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-900 truncate">${r.nazwa}</div>
+                      <div class="flex items-center gap-1.5 text-[10px] text-spurs-slate">
+                        <span class="font-bold text-spurs-navy">${NAZWY_POZYCJI[r.pozycja] || r.pozycja}</span>
+                        ${r.minuta_wejscia ? `<span class="text-emerald-700 font-bold">&uarr; ${r.minuta_wejscia}'</span>` : ''}
+                        ${najlepszaCecha ? `<span class="truncate text-emerald-700">&bull; ${najlepszaCecha}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shrink-0">${formatujOceneBadge(ocenaVal, 1)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (niewykorzystani.length > 0) {
+        html += `
+          <div class="text-[11px] font-bold text-spurs-slate pt-1">Niewykorzystani rezerwowi:</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${niewykorzystani.map(r => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-spurs-border text-[11px] text-slate-600 font-medium">
+                <strong class="text-spurs-navy">${r.numer ? '#' + r.numer : ''}</strong> ${r.nazwa}
+                <span class="text-[10px] text-slate-400">(${NAZWY_POZYCJI[r.pozycja] || r.pozycja})</span>
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      subsLayer.innerHTML = html;
+    }
+
+    function renderujInspektoraZawodnika(sklad) {
+      const panel = document.getElementById('player-inspector');
+      const gracz = sklad.find(p => String(p.id) === String(wybranyZawodnikId));
+
+      if (!gracz) {
+        panel.innerHTML = '<div class="text-xs text-spurs-slate">Wybierz zawodnika na boisku.</div>';
+        return;
+      }
+
+      const alg = gracz.algorytm;
+      const st = gracz.statystyki;
+      const pozEtykieta = NAZWY_POZYCJI[gracz.pozycja] || gracz.pozycja;
+      const najlepszaCecha = pobierzNajlepszaCeche(gracz);
+
+      // Filtrujemy pozytywy i błędy: pokazujemy TYLKO te, które realnie wystąpiły (pomijamy 0 i 0/0)
+      const pozytywyAktywne = (alg?.pozytywy_lista || []).filter(i => !czyZdarzenieZerowe(i));
+      const bledyAktywne = (alg?.bledy_lista || []).filter(i => !czyZdarzenieZerowe(i));
+
+      // Budujemy kafelki statystyk meczowych, pomijając zerowe / 0/0
+      const kafelkiStatystyk = [];
+      if (st) {
+        if (st.minuty > 0) kafelkiStatystyk.push(`Minuty: <strong>${st.minuty}'</strong>`);
+        if (st.podania > 0) kafelkiStatystyk.push(`Podania: <strong>${st.podania} (${st.celnosc_podan ?? 0}%)</strong>`);
+        if (st.kluczowe_podania > 0) kafelkiStatystyk.push(`Kluczowe: <strong>${st.kluczowe_podania}</strong>`);
+        const sumaDef = (st.odbiory || 0) + (st.przechwyty || 0);
+        if (sumaDef > 0) kafelkiStatystyk.push(`Odb./Przech.: <strong>${sumaDef}</strong>`);
+        if (st.dryblingi_proby > 0) kafelkiStatystyk.push(`Dryblingi: <strong>${st.dryblingi_udane ?? 0}/${st.dryblingi_proby}</strong>`);
+        if (st.wszystkie_pojedynki > 0) kafelkiStatystyk.push(`Pojedynki: <strong>${st.wygrane_pojedynki ?? 0}/${st.wszystkie_pojedynki}</strong>`);
+      }
+
+      panel.innerHTML = `
+        <div class="flex items-start gap-3.5 pb-4 border-b border-spurs-border">
+          ${stworzKoszulkeSVG(gracz.pozycja, gracz.nazwa, gracz.numer, 'w-14 h-14')}
+          <div class="min-w-0 flex-1">
+            <h4 class="text-lg font-extrabold text-spurs-navy truncate">${gracz.nazwa}</h4>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="px-2 py-0.5 rounded bg-spurs-surface text-spurs-navy text-xs font-bold border border-spurs-border">${pozEtykieta}</span>
+              ${najlepszaCecha
+                ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-spurs-positive text-xs font-bold border border-emerald-200">${najlepszaCecha}</span>`
+                : ''
+              }
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            ${formatujOceneBadge(alg ? alg.ocena : null, 1)}
+            <div class="text-[10px] uppercase tracking-wider text-spurs-slate mt-1">Ocena</div>
+          </div>
+        </div>
+
+        ${alg ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+            ${pozytywyAktywne.length > 0 ? `
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+                <div class="text-xs font-bold text-spurs-positive mb-1.5">Pozytywy (+)</div>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  ${pozytywyAktywne.map(i => `<li>&bull; ${i}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${bledyAktywne.length > 0 ? `
+              <div class="rounded-xl bg-red-50/70 border border-red-200 p-3">
+                <div class="text-xs font-bold text-spurs-negative mb-1.5">Błędy (&minus;)</div>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  ${bledyAktywne.map(i => `<li>&bull; ${i}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${pozytywyAktywne.length === 0 && bledyAktywne.length === 0 ? `
+              <div class="sm:col-span-2 text-xs text-spurs-slate text-center py-2">Brak odnotowanych zdarzeń punktowych w tym meczu.</div>
+            ` : ''}
+          </div>
+
+          ${kafelkiStatystyk.length > 0 ? `
+            <div class="pt-3 border-t border-spurs-border">
+              <div class="text-xs font-bold uppercase tracking-wider text-spurs-slate mb-2">Statystyki meczowe</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                ${kafelkiStatystyk.map(k => `<div class="bg-spurs-surface rounded-lg p-2">${k}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        ` : `
+          <div class="mt-4 rounded-xl bg-spurs-surface border border-dashed border-slate-300 p-4 text-center">
+            <div class="text-xs font-bold text-spurs-navy">Oczekuje na szczegółowe dane z data.json</div>
+            <p class="text-xs text-spurs-slate mt-1">
+              Po podpięciu darmowego klucza API-Football wyświetlą się tutaj najlepsza cecha, ocena oraz wyłącznie zaistniałe pozytywy i błędy.
+            </p>
+          </div>
+        `}
+      `;
+    }
+
+    // --- ZAKŁADKA 3: RANKING (5 STATYSTYK NA POZYCJĘ + NA 90 MIN + ŚR. 5 MECZÓW I SEZONU) ---
+    function obliczStatystykiRankingu() {
+      const historia = aktualneDane.pierwsza_druzyna.historia_meczow_szczegolowa || [];
+      const agregat = {};
+
+      historia.forEach((mecz) => {
+        const wszyscyWMeczu = [...(mecz.sklad_xi || []), ...(mecz.rezerwowi || [])];
+        wszyscyWMeczu.forEach(gracz => {
+          if (!gracz.algorytm) return;
+          const nazwa = gracz.nazwa;
+          const st = gracz.statystyki || {};
+
+          if (!agregat[nazwa]) {
+            agregat[nazwa] = {
+              nazwa,
+              pozycja: gracz.pozycja,
+              ocenyWszystkie: [],
+              minuty: 0,
+              gole: 0,
+              asysty: 0,
+              strzaly_celne: 0,
+              podania: 0,
+              suma_celnosci: 0,
+              mecze_z_podaniami: 0,
+              kluczowe_podania: 0,
+              odbiory_przechwyty: 0,
+              wygrane_pojedynki: 0,
+              wszystkie_pojedynki: 0,
+              dryblingi_udane: 0,
+              obrony: 0,
+              czyste_konta: 0,
+              wpuszczone_gole: 0,
+              pozytywy: 0,
+              bledy: 0,
+              pozytywy_detale: [],
+              bledy_detale: [],
+            };
+          }
+
+          const a = agregat[nazwa];
+          a.ocenyWszystkie.push(gracz.algorytm.ocena);
+          a.minuty += st.minuty || 0;
+          a.gole += st.gole || 0;
+          a.asysty += st.asysty || 0;
+          a.strzaly_celne += st.strzaly_celne || 0;
+          a.podania += st.podania || 0;
+          if (st.celnosc_podan > 0) {
+            a.suma_celnosci += st.celnosc_podan;
+            a.mecze_z_podaniami += 1;
+          }
+          a.kluczowe_podania += st.kluczowe_podania || 0;
+          a.odbiory_przechwyty += (st.odbiory || 0) + (st.przechwyty || 0);
+          a.wygrane_pojedynki += st.wygrane_pojedynki || 0;
+          a.wszystkie_pojedynki += st.wszystkie_pojedynki || 0;
+          a.dryblingi_udane += st.dryblingi_udane || 0;
+          a.obrony += st.obrony || 0;
+          if ((st.wpuszczone_gole || 0) === 0 && (st.minuty || 0) >= 60) a.czyste_konta += 1;
+          a.wpuszczone_gole += st.wpuszczone_gole || 0;
+          a.pozytywy += gracz.algorytm.pozytywy_suma || 0;
+          a.bledy += gracz.algorytm.bledy_suma || 0;
+          (gracz.algorytm.pozytywy_lista || []).filter(i => !czyZdarzenieZerowe(i)).forEach(i => a.pozytywy_detale.push(i));
+          (gracz.algorytm.bledy_lista || []).filter(i => !czyZdarzenieZerowe(i)).forEach(i => a.bledy_detale.push(i));
+        });
+      });
+
+      const na90 = (val, min) => (min > 0 ? ((val / min) * 90).toFixed(2) : '0.00');
+
+      const zAlgorytmu = Object.values(agregat);
+      if (zAlgorytmu.length > 0) {
+        const wynik = zAlgorytmu.map(a => {
+          const srSezon = a.ocenyWszystkie.reduce((s, v) => s + v, 0) / a.ocenyWszystkie.length;
+          const ost5 = a.ocenyWszystkie.slice(-5);
+          const sr5 = ost5.reduce((s, v) => s + v, 0) / ost5.length;
+          const celnosc = a.mecze_z_podaniami > 0 ? Math.round(a.suma_celnosci / a.mecze_z_podaniami) + '%' : '—';
+          const pojedynki = a.wszystkie_pojedynki > 0 ? Math.round((a.wygrane_pojedynki / a.wszystkie_pojedynki) * 100) + '%' : '—';
+          const bilans = a.pozytywy - a.bledy;
+
+          return {
+            nazwa: a.nazwa,
+            pozycja: a.pozycja,
+            mecze: a.ocenyWszystkie.length,
+            minuty: a.minuty,
+            srednia_5: sr5,
+            srednia_sezon: srSezon,
+            pozytywy_suma: a.pozytywy,
+            bledy_suma: a.bledy,
+            pozytywy_detale: a.pozytywy_detale,
+            bledy_detale: a.bledy_detale,
+            zrodlo: 'algorytm',
+            metryki: {
+              gole_90: na90(a.gole, a.minuty),
+              asysty_90: na90(a.asysty, a.minuty),
+              strzaly_celne_90: na90(a.strzaly_celne, a.minuty),
+              podania_90: na90(a.podania, a.minuty),
+              celnosc_podan: celnosc,
+              kluczowe_90: na90(a.kluczowe_podania, a.minuty),
+              odb_przech_90: na90(a.odbiory_przechwyty, a.minuty),
+              pojedynki_proc: pojedynki,
+              dryblingi_90: na90(a.dryblingi_udane, a.minuty),
+              obrony_90: na90(a.obrony, a.minuty),
+              czyste_konta: a.czyste_konta,
+              wpuszczone_90: na90(a.wpuszczone_gole, a.minuty),
+              bilans: `${bilans > 0 ? '+' : ''}${bilans}`,
+            },
+          };
+        });
+
+        wynik.sort((a, b) => b.srednia_sezon - a.srednia_sezon);
+        return wynik;
+      }
+
+      // Tryb bazowy: potwierdzone statystyki sezonowe Premier League 2026/27 (FBref) — bez zmyślania ocen
+      const fbref = aktualneDane.pierwsza_druzyna.statystyki_sezonu_fbref || DANE_BAZOWE.pierwsza_druzyna.statystyki_sezonu_fbref || [];
+      return fbref.map(p => {
+        const pozytywyLista = [];
+        const negatywyLista = [];
+        let pozSuma = 0;
+        let negSuma = 0;
+
+        if (p.gole > 0) { pozytywyLista.push(`Gole: ${p.gole}`); pozSuma += p.gole; }
+        if (p.asysty > 0) { pozytywyLista.push(`Asysty: ${p.asysty}`); pozSuma += p.asysty; }
+        if (p.strzaly_celne > 0) { pozytywyLista.push(`Strzały celne: ${p.strzaly_celne}`); pozSuma += p.strzaly_celne; }
+        if (p.obrony > 0) { pozytywyLista.push(`Obrony bramkarskie: ${p.obrony}`); pozSuma += p.obrony; }
+        if (p.czyste_konta > 0) { pozytywyLista.push(`Czyste konta: ${p.czyste_konta}`); pozSuma += p.czyste_konta; }
+
+        if (p.strzaly_niecelne > 0) { negatywyLista.push(`Strzały niecelne / zablokowane: ${p.strzaly_niecelne}`); negSuma += p.strzaly_niecelne; }
+        if (p.wpuszczone_gole > 0) { negatywyLista.push(`Wpuszczone gole: ${p.wpuszczone_gole}`); negSuma += p.wpuszczone_gole; }
+        if (p.zolte > 0) { negatywyLista.push(`Żółte kartki: ${p.zolte}`); negSuma += p.zolte; }
+        if (p.czerwone > 0) { negatywyLista.push(`Czerwone kartki: ${p.czerwone}`); negSuma += p.czerwone; }
+
+        const bilans = pozSuma - negSuma;
+        return {
+          nazwa: p.nazwa,
+          pozycja: p.pozycja,
+          mecze: p.mecze,
+          minuty: p.minuty,
+          srednia_5: null,
+          srednia_sezon: null,
+          pozytywy_suma: pozSuma,
+          bledy_suma: negSuma,
+          pozytywy_detale: pozytywyLista,
+          bledy_detale: negatywyLista,
+          zrodlo: 'fbref_sezon',
+          metryki: {
+            gole_90: na90(p.gole, p.minuty),
+            asysty_90: na90(p.asysty, p.minuty),
+            strzaly_celne_90: na90(p.strzaly_celne, p.minuty),
+            podania_90: '—',
+            celnosc_podan: '—',
+            kluczowe_90: '—',
+            odb_przech_90: '—',
+            pojedynki_proc: '—',
+            dryblingi_90: '—',
+            obrony_90: na90(p.obrony, p.minuty),
+            czyste_konta: p.czyste_konta,
+            wpuszczone_90: na90(p.wpuszczone_gole, p.minuty),
+            bilans: `${bilans > 0 ? '+' : ''}${bilans}`,
+          },
+        };
+      });
+    }
+
+    // Generuje czytelny wykres kołowy (donut SVG): zielony = pozytywne, czerwony = negatywne
+    function stworzWykresKolowySVG(pozytywy, negatywy) {
+      const suma = pozytywy + negatywy;
+      const r = 46;
+      const obwod = 2 * Math.PI * r;
+
+      if (suma === 0) {
+        return `
+          <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+              <circle cx="60" cy="60" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="16" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="text-xs font-bold text-slate-500">Brak danych</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const procPoz = Math.round((pozytywy / suma) * 100);
+      const procNeg = 100 - procPoz;
+      const dlugoscPoz = (pozytywy / suma) * obwod;
+      const dlugoscNeg = (negatywy / suma) * obwod;
+
+      return `
+        <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+            <!-- Tło bazowe (czerwony dla negatywów) -->
+            <circle cx="60" cy="60" r="${r}" fill="none" stroke="#DC2626" stroke-width="16"
+              stroke-dasharray="${dlugoscNeg} ${obwod}" stroke-dashoffset="-${dlugoscPoz}" />
+            <!-- Pozytywne statystyki (zielony) -->
+            <circle cx="60" cy="60" r="${r}" fill="none" stroke="#16A34A" stroke-width="16"
+              stroke-dasharray="${dlugoscPoz} ${obwod}" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="text-xl font-black text-spurs-navy">${procPoz}%</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-spurs-positive">Pozytywy</span>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-center gap-4 text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5 text-spurs-positive">
+            <span class="w-2.5 h-2.5 rounded-full bg-spurs-positive"></span>
+            Pozytywne: ${pozytywy} (${procPoz}%)
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-spurs-negative">
+            <span class="w-2.5 h-2.5 rounded-full bg-spurs-negative"></span>
+            Negatywne: ${negatywy} (${procNeg}%)
+          </span>
+        </div>
+      `;
+    }
+
+    function wybierzZawodnikaRankingu(nazwa) {
+      wybranyZawodnikRankingu = (wybranyZawodnikRankingu === nazwa) ? null : nazwa;
+      renderujRanking();
+      if (wybranyZawodnikRankingu) {
+        const panel = document.getElementById('ranking-player-detail');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function zamknijSzczegolyRankingu() {
+      wybranyZawodnikRankingu = null;
+      renderujRanking();
+    }
+
+    function renderujSzczegolyZawodnikaRankingu(listaRankingu, kolumny) {
+      const panel = document.getElementById('ranking-player-detail');
+      if (!panel) return;
+
+      if (!wybranyZawodnikRankingu) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+
+      const gracz = listaRankingu.find(r => r.nazwa === wybranyZawodnikRankingu);
+      if (!gracz) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      const kolumnyPozycji = METRYKI_POZYCJI[gracz.pozycja] || kolumny;
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-spurs-border">
+          <div class="flex items-center gap-3.5">
+            ${stworzKoszulkeSVG(gracz.pozycja, gracz.nazwa, null, 'w-14 h-14')}
+            <div>
+              <h3 class="text-lg font-extrabold text-spurs-navy">${gracz.nazwa}</h3>
+              <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-spurs-slate">
+                <span class="px-2 py-0.5 rounded bg-spurs-surface text-spurs-navy font-bold border border-spurs-border">${NAZWY_POZYCJI[gracz.pozycja] || gracz.pozycja}</span>
+                <span>Mecze PL: <strong class="text-spurs-navy">${gracz.mecze}</strong></span>
+                <span>&bull; Minuty: <strong class="text-spurs-navy">${gracz.minuty}'</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-wider text-spurs-slate font-bold">Śr. 5 m. / Sezon</div>
+              <div class="mt-1 flex items-center justify-end gap-1.5">
+                ${formatujOceneBadge(gracz.srednia_5, 2)}
+                ${formatujOceneBadge(gracz.srednia_sezon, 2)}
+              </div>
+            </div>
+            <button type="button" onclick="zamknijSzczegolyRankingu()"
+              class="w-8 h-8 rounded-lg bg-spurs-surface hover:bg-slate-200 text-spurs-navy font-bold flex items-center justify-center cursor-pointer"
+              aria-label="Zamknij szczegóły">&times;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-center">
+          <!-- Wykres kołowy: pozytywne na zielono vs negatywne na czerwono -->
+          <div class="lg:col-span-5 rounded-xl bg-spurs-surface/70 border border-spurs-border p-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-spurs-navy mb-3">
+              Proporcja statystyk: Pozytywne vs Negatywne
+            </div>
+            ${stworzWykresKolowySVG(gracz.pozytywy_suma, gracz.bledy_suma)}
+            ${gracz.zrodlo === 'fbref_sezon' ? `
+              <p class="text-[11px] text-spurs-slate mt-3">
+                Wykres oparty na potwierdzonych statystykach sezonowych PL 2026/27. Po podpięciu API-Football uwzględni pełne statystyki podań i odbiorów.
+              </p>
+            ` : ''}
+          </div>
+
+          <!-- Szczegółowe listy pozytywów i negatywów + 5 metryk pozycyjnych -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+                <div class="text-xs font-extrabold text-spurs-positive mb-2">Statystyki pozytywne (+)</div>
+                ${gracz.pozytywy_detale.length > 0 ? `
+                  <ul class="space-y-1 text-xs text-slate-800">
+                    ${gracz.pozytywy_detale.map(item => `<li>&bull; ${item}</li>`).join('')}
+                  </ul>
+                ` : '<div class="text-xs text-slate-500">Brak zarejestrowanych pozytywów.</div>'}
+              </div>
+              <div class="rounded-xl bg-red-50/70 border border-red-200 p-3.5">
+                <div class="text-xs font-extrabold text-spurs-negative mb-2">Statystyki negatywne (&minus;)</div>
+                ${gracz.bledy_detale.length > 0 ? `
+                  <ul class="space-y-1 text-xs text-slate-800">
+                    ${gracz.bledy_detale.map(item => `<li>&bull; ${item}</li>`).join('')}
+                  </ul>
+                ` : '<div class="text-xs text-slate-500">Brak zarejestrowanych błędów / negatywów.</div>'}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-spurs-slate mb-2">Kluczowe wskaźniki dla pozycji (${NAZWY_POZYCJI[gracz.pozycja] || gracz.pozycja})</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${kolumnyPozycji.map(k => `
+                  <div class="rounded-lg bg-spurs-surface border border-spurs-border p-2.5 text-center">
+                    <div class="text-[10px] font-semibold text-spurs-slate">${k.etykieta}</div>
+                    <div class="text-sm font-extrabold text-spurs-navy mt-0.5">${gracz.metryki[k.klucz] ?? '—'}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderujRanking() {
+      const filtry = ['ALL', 'BR', 'SO', 'BO', 'DP_SP', 'SPO', 'SKR', 'N'];
+      document.getElementById('ranking-filters').innerHTML = filtry.map(f => {
+        const aktywny = f === aktywnyFiltrRankingu;
+        const etykieta = f === 'ALL' ? 'Wszystkie' : NAZWY_POZYCJI[f];
+        return `
+          <button type="button" onclick="ustawFiltrRankingu('${f}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border cursor-pointer ${
+              aktywny
+                ? 'bg-spurs-navy text-white border-spurs-navy shadow-sm'
+                : 'bg-white text-slate-700 border-spurs-border hover:bg-slate-50'
+            }">
+            ${etykieta}
+          </button>
+        `;
+      }).join('');
+
+      const kolumny = METRYKI_POZYCJI[aktywnyFiltrRankingu] || METRYKI_POZYCJI.ALL;
+      const calyRanking = obliczStatystykiRankingu();
+      const przefiltrowany = aktywnyFiltrRankingu === 'ALL'
+        ? calyRanking
+        : calyRanking.filter(r => r.pozycja === aktywnyFiltrRankingu);
+
+      const kontener = document.getElementById('ranking-content');
+
+      kontener.innerHTML = `
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-spurs-surface text-[11px] uppercase text-spurs-slate font-bold border-b border-spurs-border">
+            <tr>
+              <th class="px-4 py-3 w-10">#</th>
+              <th class="px-3 py-3">Zawodnik <span class="font-normal normal-case text-slate-400">(kliknij po wykres)</span></th>
+              <th class="px-3 py-3">Poz.</th>
+              ${kolumny.map(k => `<th class="px-3 py-3 text-center whitespace-nowrap">${k.etykieta}</th>`).join('')}
+              <th class="px-3 py-3 text-center whitespace-nowrap">Śr. 5 m.</th>
+              <th class="px-4 py-3 text-right whitespace-nowrap">Śr. sezon</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-spurs-border/70">
+            ${przefiltrowany.length > 0 ? przefiltrowany.map((r, i) => {
+              const wybrany = r.nazwa === wybranyZawodnikRankingu;
+              return `
+                <tr onclick="wybierzZawodnikaRankingu('${r.nazwa.replace(/'/g, "\\'")}')"
+                  class="cursor-pointer transition-colors ${wybrany ? 'bg-spurs-navy/10 ring-1 ring-inset ring-spurs-navy/30' : 'hover:bg-slate-50'}">
+                  <td class="px-4 py-3 font-bold text-spurs-slate">${i + 1}</td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2.5">
+                      ${stworzKoszulkeSVG(r.pozycja, r.nazwa, null, 'w-8 h-8')}
+                      <div>
+                        <div class="font-bold text-slate-900 whitespace-nowrap">${r.nazwa}</div>
+                        <div class="text-[10px] text-spurs-slate">${r.mecze} m. &bull; ${r.minuty}'</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3"><span class="px-2 py-0.5 rounded bg-spurs-surface text-spurs-navy text-[11px] font-bold border border-spurs-border">${NAZWY_POZYCJI[r.pozycja] || r.pozycja}</span></td>
+                  ${kolumny.map(k => `<td class="px-3 py-3 text-center font-semibold text-slate-700">${r.metryki[k.klucz] ?? '—'}</td>`).join('')}
+                  <td class="px-3 py-3 text-center">${formatujOceneBadge(r.srednia_5, 2)}</td>
+                  <td class="px-4 py-3 text-right">${formatujOceneBadge(r.srednia_sezon, 2)}</td>
+                </tr>
+              `;
+            }).join('') : `
+              <tr>
+                <td colspan="10" class="px-6 py-8 text-center">
+                  <div class="text-sm font-bold text-spurs-navy">Brak zawodników dla wybranego filtra pozycji</div>
+                </td>
+              </tr>
+            `}
+          </tbody>
+        </table>
+      `;
+
+      renderujSzczegolyZawodnikaRankingu(calyRanking, kolumny);
+    }
+
+    function ustawFiltrRankingu(filtr) {
+      aktywnyFiltrRankingu = filtr;
+      renderujRanking();
+    }
+
+    // --- ZAKŁADKA 4: AKADEMIA U21 (BEZ OCEN) ---
+    function renderujAkademieU21() {
+      const meczeU21 = aktualneDane.akademia_u21.mecze || [];
+      const kontener = document.getElementById('u21-dynamic-container');
+
+      if (meczeU21.length === 0) {
+        kontener.innerHTML = `
+          <div class="bg-white rounded-2xl border border-spurs-border p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-spurs-navy">Potwierdzeni zawodnicy Akademii U21</h3>
+                <p class="text-xs text-spurs-slate">Szczegółowe mecze U21 pogrupowane po pozycjach pojawią się po podpięciu API-Football.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-slate text-xs font-semibold border border-spurs-border">Bez ocen</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl bg-spurs-surface border border-spurs-border/80 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-spurs-navy mb-2">Bramkarz</div>
+                <div class="bg-white rounded-lg p-3 border border-spurs-border flex items-center justify-between">
+                  <div class="font-bold text-sm text-slate-900">Samual Archer</div>
+                  <span class="text-xs text-spurs-slate">Akademia U21</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-spurs-surface border border-spurs-border/80 p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-spurs-navy mb-2">Pomocnik / Ofensywa</div>
+                <div class="bg-white rounded-lg p-3 border border-spurs-border flex items-center justify-between">
+                  <div class="font-bold text-sm text-slate-900">Tyrese Hall</div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-spurs-positive text-xs font-bold">5 goli (PL2)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      kontener.innerHTML = meczeU21.map(m => {
+        const grupy = {};
+        (m.zawodnicy || []).forEach(z => {
+          const poz = z.pozycja || 'Inna';
+          if (!grupy[poz]) grupy[poz] = [];
+          grupy[poz].push(z);
+        });
+
+        return `
+          <div class="bg-white rounded-2xl border border-spurs-border p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-spurs-border">
+              <div>
+                <div class="text-xs text-spurs-slate">${m.rozgrywki || 'Premier League 2'} &bull; ${formatujDate(m.data)}</div>
+                <div class="text-base font-extrabold text-spurs-navy">${m.gospodarz} ${m.gole_gospodarz ?? '–'}:${m.gole_gosc ?? '–'} ${m.gosc}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-spurs-surface text-spurs-slate text-xs font-semibold border border-spurs-border">Statystyki bez ocen</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${Object.keys(grupy).map(poz => `
+                <div class="rounded-xl bg-spurs-surface/70 border border-spurs-border p-3.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-spurs-navy mb-2">Pozycja: ${poz}</div>
+                  <div class="space-y-2">
+                    ${grupy[poz].map(z => `
+                      <div class="bg-white rounded-lg px-3 py-2 border border-spurs-border/80 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-900">${z.nazwa}</span>
+                        <span class="text-spurs-slate">Min: <strong>${z.minuty}'</strong> &bull; G: <strong>${z.gole}</strong> &bull; A: <strong>${z.asysty}</strong></span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- ZAKŁADKA 5: KADRA (2 TABELE: PIERWSZY ZESPÓŁ + REZERWY) ---
+    function zbudujTabeleKadryHTML(listaZawodnikow) {
+      if (!listaZawodnikow || listaZawodnikow.length === 0) {
+        return '<div class="p-6 text-center text-xs text-spurs-slate">Brak danych zawodników.</div>';
+      }
+
+      return `
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-spurs-surface text-[11px] uppercase text-spurs-slate font-bold border-b border-spurs-border">
+            <tr>
+              <th class="px-5 py-3">Zawodnik</th>
+              <th class="px-4 py-3">Pozycja</th>
+              <th class="px-4 py-3 text-center">Wiek</th>
+              <th class="px-4 py-3 text-center">Mecze (PL)</th>
+              <th class="px-5 py-3 text-right">Ocena</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-spurs-border/70">
+            ${listaZawodnikow.map(z => `
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    ${stworzKoszulkeSVG(z.pozycja, z.nazwa, null, 'w-8 h-8')}
+                    <span class="font-bold text-slate-900">${z.nazwa}</span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="px-2 py-0.5 rounded bg-spurs-surface text-spurs-navy text-[11px] font-bold border border-spurs-border">
+                    ${NAZWY_POZYCJI[z.pozycja] || z.pozycja || '—'}
+                  </span>
+                </td>
+                <td class="px-4 py-3 text-center text-slate-700 font-medium">${z.wiek !== null && z.wiek !== undefined ? z.wiek : '—'}</td>
+                <td class="px-4 py-3 text-center font-bold text-spurs-navy">${z.mecze !== null && z.mecze !== undefined ? z.mecze : 0}</td>
+                <td class="px-5 py-3 text-right">${formatujOceneBadge(z.ocena, 1)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderujKadre() {
+      const rankingMap = {};
+      obliczStatystykiRankingu().forEach(r => {
+        rankingMap[r.nazwa.toLowerCase()] = r;
+      });
+
+      // Mapa oficjalnych występów PL i wieku (stan na grudzień 2026)
+      const bazaPierwsza = aktualneDane.pierwsza_druzyna.kadra_oficjalna || DANE_BAZOWE.pierwsza_druzyna.kadra_oficjalna;
+      const pierwszyMap = {};
+
+      // 1. Najpierw wczytujemy pełną oficjalną kadrę 1. drużyny (w tym graczy z 0 minut w PL)
+      bazaPierwsza.forEach(p => {
+        const klucz = p.nazwa.toLowerCase();
+        const rank = rankingMap[klucz];
+        pierwszyMap[klucz] = {
+          nazwa: p.nazwa,
+          pozycja: rank?.pozycja || p.pozycja,
+          wiek: p.wiek,
+          mecze: p.mecze_pl,
+          ocena: rank?.srednia_sezon ?? null,
+        };
+      });
+
+      // Uzupełnienie z FPL API (jeśli data.json jest aktywne i ma nowych graczy lub zaktualizowane mecze)
+      const kadraFpl = aktualneDane.pierwsza_druzyna.kadra_fpl || [];
+      kadraFpl.forEach(p => {
+        const klucz = p.imie_nazwisko.toLowerCase();
+        const rank = rankingMap[klucz];
+        if (pierwszyMap[klucz]) {
+          if (rank?.srednia_sezon !== undefined) pierwszyMap[klucz].ocena = rank.srednia_sezon;
+          if (p.wiek) pierwszyMap[klucz].wiek = p.wiek;
+          if (p.statystyki_sezonu?.mecze_pl !== undefined) pierwszyMap[klucz].mecze = p.statystyki_sezonu.mecze_pl;
+        } else {
+          pierwszyMap[klucz] = {
+            nazwa: p.imie_nazwisko,
+            pozycja: rank?.pozycja || p.pozycja,
+            wiek: p.wiek ?? null,
+            mecze: p.statystyki_sezonu?.mecze_pl ?? 0,
+            ocena: rank?.srednia_sezon ?? null,
+          };
+        }
+      });
+
+      // 2. Pełna kadra Rezerw (Akademia U21) — zawodnicy grający też w 1. zespole widnieją w obu tabelach
+      const rezerwyMap = {};
+      (aktualneDane.akademia_u21.kadra_bazowa || []).forEach(z => {
+        const klucz = z.nazwa.toLowerCase();
+        const rank = rankingMap[klucz];
+        const zPierwszej = pierwszyMap[klucz];
+        rezerwyMap[klucz] = {
+          nazwa: z.nazwa,
+          pozycja: z.pozycja,
+          wiek: z.wiek,
+          // Liczba spotkań liczona wyłącznie dla Premier League od początku sezonu 2026/27
+          mecze: zPierwszej ? zPierwszej.mecze : (z.mecze_pl ?? 0),
+          ocena: rank?.srednia_sezon ?? null,
+        };
+      });
+
+      // Jeśli data.json ma dodatkowe mecze U21, dopisujemy ewentualnych nowych zawodników U21
+      const meczeU21 = aktualneDane.akademia_u21.mecze || [];
+      meczeU21.forEach(m => {
+        (m.zawodnicy || []).forEach(z => {
+          if (!z.nazwa) return;
+          const klucz = z.nazwa.toLowerCase();
+          if (!rezerwyMap[klucz]) {
+            const rank = rankingMap[klucz];
+            const zPierwszej = pierwszyMap[klucz];
+            rezerwyMap[klucz] = {
+              nazwa: z.nazwa,
+              pozycja: z.pozycja || '—',
+              wiek: z.wiek ?? null,
+              mecze: zPierwszej ? zPierwszej.mecze : 0,
+              ocena: rank?.srednia_sezon ?? null,
+            };
+          }
+        });
+      });
+
+      // Sortowanie od największej liczby spotkań w Premier League, potem alfabetycznie
+      const sortujKadre = (a, b) => (b.mecze - a.mecze) || a.nazwa.localeCompare(b.nazwa, 'pl');
+      const listaPierwszy = Object.values(pierwszyMap).sort(sortujKadre);
+      const listaRezerwy = Object.values(rezerwyMap).sort(sortujKadre);
+
+      document.getElementById('squad-first-count').textContent = `${listaPierwszy.length} zawodników`;
+      document.getElementById('squad-reserves-count').textContent = `${listaRezerwy.length} zawodników`;
+      document.getElementById('squad-first-table').innerHTML = zbudujTabeleKadryHTML(listaPierwszy);
+      document.getElementById('squad-reserves-table').innerHTML = zbudujTabeleKadryHTML(listaRezerwy);
+    }
+
+    // =========================================================================
+    // 7. OBSŁUGA ZAKŁADEK I AUTOMATYCZNE ODŚWIEŻANIE CO 5 MINUT
+    // =========================================================================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        const targetPanel = document.getElementById(`tab-${tabId}`);
+        if (!targetPanel) return;
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        targetPanel.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(b => {
+          b.className = b.dataset.tab === tabId
+            ? 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white text-spurs-navy shadow-sm cursor-pointer'
+            : 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-200 hover:bg-white/10 cursor-pointer';
+        });
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      zaladujDane();
+      // Automatyczne odświeżanie danych w tle co 5 minut bez przycisku
+      setInterval(zaladujDane, 5 * 60 * 1000);
+    });
+  </script>
+</body>
+</html>
