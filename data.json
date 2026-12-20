@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-20 06:48:04 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-20 12:43:46 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -399,7 +399,7 @@
           "xa": 0.0,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
-          "bps": 277
+          "bps": 278
         }
       },
       {
@@ -718,7 +718,7 @@
           "czyste_konta": 3,
           "wpuszczone_gole": 7,
           "obrony": 0,
-          "xg": 2.08,
+          "xg": 1.95,
           "xa": 1.1,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
@@ -927,7 +927,7 @@
           "czyste_konta": 4,
           "wpuszczone_gole": 9,
           "obrony": 0,
-          "xg": 4.4,
+          "xg": 4.39,
           "xa": 0.37,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
@@ -1521,7 +1521,7 @@
               "bps": 16,
               "xg": 0.16,
               "xa": 0.08,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1562,7 +1562,7 @@
               "bps": 25,
               "xg": 0.07,
               "xa": 0.42,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1601,21 +1601,22 @@
               "karny_nietrafiony": 0,
               "odbiory": 0,
               "przechwyty": 3,
-              "bps": 21,
+              "bps": 22,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
             },
             "algorytm": {
-              "ocena": 6.6,
-              "pozytywy_suma": 5,
+              "ocena": 7.0,
+              "pozytywy_suma": 6,
               "bledy_suma": 2,
-              "bilans": 3,
+              "bilans": 4,
               "pozytywy_lista": [
-                "Obrony bramkarskie: 5"
+                "Obrony bramkarskie: 5",
+                "Pewne wyprowadzenie i gra (BPS: 22)"
               ],
               "bledy_lista": [
                 "Wpuszczone gole: 2"
@@ -1645,7 +1646,7 @@
               "bps": 8,
               "xg": 0.06,
               "xa": 0.08,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1687,7 +1688,7 @@
               "bps": 11,
               "xg": 0.0,
               "xa": 0.03,
-              "xgc": 1.41,
+              "xgc": 1.37,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1726,7 +1727,7 @@
               "bps": 10,
               "xg": 0.0,
               "xa": 0.02,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1767,7 +1768,7 @@
               "bps": 21,
               "xg": 0.12,
               "xa": 0.06,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1808,7 +1809,7 @@
               "bps": 10,
               "xg": 0.03,
               "xa": 0.02,
-              "xgc": 1.41,
+              "xgc": 1.37,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1845,9 +1846,9 @@
               "odbiory": 2,
               "przechwyty": 3,
               "bps": 37,
-              "xg": 0.26,
+              "xg": 0.13,
               "xa": 0.17,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1887,7 +1888,7 @@
               "bps": 17,
               "xg": 0.0,
               "xa": 0.05,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1928,9 +1929,9 @@
               "odbiory": 1,
               "przechwyty": 1,
               "bps": 2,
-              "xg": 0.66,
+              "xg": 0.65,
               "xa": 0.0,
-              "xgc": 1.7,
+              "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1941,10 +1942,10 @@
               "bledy_suma": 2,
               "bilans": -1,
               "pozytywy_lista": [
-                "Aktywność w polu karnym (xG: 0.66)"
+                "Aktywność w polu karnym (xG: 0.65)"
               ],
               "bledy_lista": [
-                "Zmarnowane sytuacje (xG: 0.66, 0 goli)",
+                "Zmarnowane sytuacje (xG: 0.65, 0 goli)",
                 "Odcięty od gry (BPS: 2)"
               ]
             },
@@ -4741,6 +4742,15 @@
         "bilans": 4
       },
       {
+        "nazwa": "Antonín Kinský",
+        "pozycja": "BR",
+        "mecze": 5,
+        "srednia_ocena": 6.54,
+        "pozytywy_suma": 20,
+        "bledy_suma": 8,
+        "bilans": 12
+      },
+      {
         "nazwa": "Lucas Bergvall",
         "pozycja": "DP_SP",
         "mecze": 3,
@@ -4756,15 +4766,6 @@
         "srednia_ocena": 6.5,
         "pozytywy_suma": 12,
         "bledy_suma": 1,
-        "bilans": 11
-      },
-      {
-        "nazwa": "Antonín Kinský",
-        "pozycja": "BR",
-        "mecze": 5,
-        "srednia_ocena": 6.46,
-        "pozytywy_suma": 19,
-        "bledy_suma": 8,
         "bilans": 11
       },
       {
