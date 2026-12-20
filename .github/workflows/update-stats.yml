@@ -2,8 +2,8 @@ name: Aktualizacja statystyk HOTSTATS
 
 on:
 schedule:
-- cron: "0 */6 * * *"   # Co 6 godzin (bezpieczne dla limitu 100 zapytań/dzień)
-workflow_dispatch:        # Pozwala uruchomić ręcznie jednym kliknięciem po meczu
+- cron: "0 */6 * * *"
+workflow_dispatch:
 
 permissions:
 contents: write
