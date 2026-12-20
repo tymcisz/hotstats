@@ -1,38 +1,35 @@
+Automat GitHub Actions uruchamiający aktualizację statystyk HOTSTATS co 6 godzin oraz ręcznie
 name: Aktualizacja statystyk HOTSTATS
-
 on:
 schedule:
 - cron: "0 */6 * * *"
 workflow_dispatch:
-
 permissions:
 contents: write
-
 jobs:
 aktualizuj:
 runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
 
-steps:
-  - name: Pobranie repozytorium
-    uses: actions/checkout@v4
+      - name: Ustawienie Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-  - name: Ustawienie Pythona
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.11"
+      - name: Instalacja bibliotek
+        run: pip install -r requirements.txt
 
-  - name: Instalacja bibliotek
-    run: pip install -r requirements.txt
+      - name: Uruchomienie skryptu danych i algorytmu
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python update_data.py
 
-  - name: Uruchomienie skryptu danych i algorytmu
-    env:
-      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-    run: python update_data.py
-
-  - name: Zapisanie nowego data.json
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "github-actions[bot]@users.noreply.github.com"
-      git add data.json
-      git diff --quiet && git diff --staged --quiet || git commit -m "Aktualizacja danych meczowych (data.json)"
-      git push
+      - name: Zapisanie nowego data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Aktualizacja danych meczowych (data.json)"
+          git push
