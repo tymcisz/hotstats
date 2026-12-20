@@ -1,14 +1,17 @@
-Automat GitHub Actions uruchamiający aktualizację statystyk HOTSTATS co 6 godzin oraz ręcznie
 name: Aktualizacja statystyk HOTSTATS
+
 on:
-schedule:
-- cron: "0 */6 * * *"
-workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
 permissions:
-contents: write
+  contents: write
+
 jobs:
-aktualizuj:
-runs-on: ubuntu-latest
+  aktualizuj:
+    runs-on: ubuntu-latest
+
     steps:
       - name: Pobranie repozytorium
         uses: actions/checkout@v4
