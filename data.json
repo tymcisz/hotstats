@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-22 06:57:16 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-22 12:51:46 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -1522,9 +1522,9 @@
               "xg": 0.16,
               "xa": 0.08,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 11.5,
+              "threat": 54.0,
+              "influence": 41.0
             },
             "algorytm": {
               "ocena": 6.5,
@@ -1563,9 +1563,9 @@
               "xg": 0.07,
               "xa": 0.42,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 55.9,
+              "threat": 10.0,
+              "influence": 14.2
             },
             "algorytm": {
               "ocena": 6.8,
@@ -1573,7 +1573,7 @@
               "bledy_suma": 1,
               "bilans": 1,
               "pozytywy_lista": [
-                "Progresywne podania (Kreacja: 0)",
+                "Progresywne podania (Kreacja: 56)",
                 "Kontrola tempa w środku pola (BPS: 25)"
               ],
               "bledy_lista": [
@@ -1607,7 +1607,7 @@
               "xgc": 1.65,
               "creativity": 0.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 42.0
             },
             "algorytm": {
               "ocena": 7.0,
@@ -1647,9 +1647,9 @@
               "xg": 0.06,
               "xa": 0.08,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 13.2,
+              "threat": 6.0,
+              "influence": 14.4
             },
             "algorytm": {
               "ocena": 6.0,
@@ -1689,9 +1689,9 @@
               "xg": 0.0,
               "xa": 0.03,
               "xgc": 1.37,
-              "creativity": 0.0,
+              "creativity": 16.1,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 10.4
             },
             "algorytm": {
               "ocena": 6.7,
@@ -1728,9 +1728,9 @@
               "xg": 0.0,
               "xa": 0.02,
               "xgc": 1.65,
-              "creativity": 0.0,
+              "creativity": 11.6,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 33.6
             },
             "algorytm": {
               "ocena": 6.5,
@@ -1769,17 +1769,18 @@
               "xg": 0.12,
               "xa": 0.06,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 18.2,
+              "threat": 40.0,
+              "influence": 16.4
             },
             "algorytm": {
-              "ocena": 6.5,
-              "pozytywy_suma": 1,
+              "ocena": 6.9,
+              "pozytywy_suma": 2,
               "bledy_suma": 1,
-              "bilans": 0,
+              "bilans": 1,
               "pozytywy_lista": [
-                "Asysty: 1"
+                "Asysty: 1",
+                "Groźne wejścia z boku (xG: 0.12)"
               ],
               "bledy_lista": [
                 "Żółta kartka"
@@ -1810,9 +1811,9 @@
               "xg": 0.03,
               "xa": 0.02,
               "xgc": 1.37,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 3.6,
+              "threat": 16.0,
+              "influence": 8.0
             },
             "algorytm": {
               "ocena": 5.7,
@@ -1849,17 +1850,19 @@
               "xg": 0.13,
               "xa": 0.17,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 31.6,
+              "threat": 48.0,
+              "influence": 49.8
             },
             "algorytm": {
-              "ocena": 7.4,
-              "pozytywy_suma": 2,
+              "ocena": 8.3,
+              "pozytywy_suma": 4,
               "bledy_suma": 0,
-              "bilans": 2,
+              "bilans": 4,
               "pozytywy_lista": [
                 "Gole: 1",
+                "Kreacja między liniami (xA: 0.17)",
+                "Zagrożenie bramkowe (xG: 0.13)",
                 "Wysoki wpływ na ofensywę (BPS: 37)"
               ],
               "bledy_lista": []
@@ -1889,9 +1892,9 @@
               "xg": 0.0,
               "xa": 0.05,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 3.4,
+              "threat": 4.0,
+              "influence": 24.0
             },
             "algorytm": {
               "ocena": 6.6,
@@ -1932,9 +1935,9 @@
               "xg": 0.65,
               "xa": 0.0,
               "xgc": 1.65,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 12.2,
+              "threat": 19.0,
+              "influence": 3.4
             },
             "algorytm": {
               "ocena": 5.5,
@@ -1976,8 +1979,8 @@
               "xg": 0.11,
               "xa": 0.01,
               "xgc": 0.29,
-              "creativity": 0.0,
-              "threat": 0.0,
+              "creativity": 10.5,
+              "threat": 7.0,
               "influence": 0.0
             },
             "algorytm": {
@@ -2014,9 +2017,9 @@
               "xg": 0.0,
               "xa": 0.01,
               "xgc": 0.29,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 1.2,
+              "threat": 4.0,
+              "influence": 2.2
             },
             "algorytm": {
               "ocena": 6.1,
@@ -2054,7 +2057,7 @@
               "xg": 0.0,
               "xa": 0.0,
               "xgc": 0.0,
-              "creativity": 0.0,
+              "creativity": 0.1,
               "threat": 0.0,
               "influence": 0.0
             },
@@ -2092,9 +2095,9 @@
               "xg": 0.0,
               "xa": 0.03,
               "xgc": 0.0,
-              "creativity": 0.0,
+              "creativity": 14.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 3.0
             },
             "algorytm": {
               "ocena": 6.0,
@@ -4679,6 +4682,15 @@
     ],
     "ranking_pozytywy_vs_bledy": [
       {
+        "nazwa": "James Maddison",
+        "pozycja": "SPO",
+        "mecze": 4,
+        "srednia_ocena": 7.4,
+        "pozytywy_suma": 11,
+        "bledy_suma": 2,
+        "bilans": 9
+      },
+      {
         "nazwa": "Andrew Robertson",
         "pozycja": "BO",
         "mecze": 5,
@@ -4686,15 +4698,6 @@
         "pozytywy_suma": 26,
         "bledy_suma": 3,
         "bilans": 23
-      },
-      {
-        "nazwa": "James Maddison",
-        "pozycja": "SPO",
-        "mecze": 4,
-        "srednia_ocena": 7.17,
-        "pozytywy_suma": 9,
-        "bledy_suma": 2,
-        "bilans": 7
       },
       {
         "nazwa": "Jan Paul van Hecke",
@@ -4736,10 +4739,10 @@
         "nazwa": "Mohammed Kudus",
         "pozycja": "SKR",
         "mecze": 5,
-        "srednia_ocena": 6.56,
-        "pozytywy_suma": 5,
+        "srednia_ocena": 6.64,
+        "pozytywy_suma": 6,
         "bledy_suma": 1,
-        "bilans": 4
+        "bilans": 5
       },
       {
         "nazwa": "Antonín Kinský",
