@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-22 12:51:46 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-22 18:45:17 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -1310,7 +1310,7 @@
       {
         "id_fpl": 236,
         "kolejka": 24,
-        "data": "2027-02-06T15:00:00Z",
+        "data": "2027-02-06T12:30:00Z",
         "gospodarz": "Ipswich Town",
         "gosc": "Spurs",
         "rywal": "Ipswich Town",
@@ -1322,7 +1322,7 @@
       {
         "id_fpl": 250,
         "kolejka": 25,
-        "data": "2027-02-10T20:00:00Z",
+        "data": "2027-02-10T20:15:00Z",
         "gospodarz": "Spurs",
         "gosc": "Man City",
         "rywal": "Man City",
@@ -1334,7 +1334,7 @@
       {
         "id_fpl": 254,
         "kolejka": 26,
-        "data": "2027-02-20T15:00:00Z",
+        "data": "2027-02-22T20:00:00Z",
         "gospodarz": "Brighton",
         "gosc": "Spurs",
         "rywal": "Brighton",
@@ -1346,7 +1346,7 @@
       {
         "id_fpl": 270,
         "kolejka": 27,
-        "data": "2027-02-27T15:00:00Z",
+        "data": "2027-02-27T17:30:00Z",
         "gospodarz": "Spurs",
         "gosc": "Liverpool",
         "rywal": "Liverpool",
