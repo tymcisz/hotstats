@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-26 12:42:35 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-26 18:37:12 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -21,6 +21,18 @@
         "poz": 1
       },
       {
+        "druzyna": "Brighton",
+        "m": 17,
+        "w": 10,
+        "r": 3,
+        "p": 4,
+        "gz": 36,
+        "gs": 11,
+        "bilans": 25,
+        "pkt": 33,
+        "poz": 2
+      },
+      {
         "druzyna": "Man City",
         "m": 16,
         "w": 9,
@@ -30,18 +42,6 @@
         "gs": 21,
         "bilans": 11,
         "pkt": 31,
-        "poz": 2
-      },
-      {
-        "druzyna": "Brighton",
-        "m": 16,
-        "w": 9,
-        "r": 3,
-        "p": 4,
-        "gz": 32,
-        "gs": 11,
-        "bilans": 21,
-        "pkt": 30,
         "poz": 3
       },
       {
@@ -57,39 +57,39 @@
         "poz": 4
       },
       {
-        "druzyna": "Leeds",
-        "m": 16,
+        "druzyna": "Aston Villa",
+        "m": 17,
         "w": 7,
-        "r": 6,
+        "r": 7,
         "p": 3,
-        "gz": 22,
-        "gs": 12,
-        "bilans": 10,
-        "pkt": 27,
+        "gz": 31,
+        "gs": 23,
+        "bilans": 8,
+        "pkt": 28,
         "poz": 5
       },
       {
+        "druzyna": "Leeds",
+        "m": 17,
+        "w": 7,
+        "r": 6,
+        "p": 4,
+        "gz": 22,
+        "gs": 14,
+        "bilans": 8,
+        "pkt": 27,
+        "poz": 6
+      },
+      {
         "druzyna": "Brentford",
-        "m": 16,
+        "m": 17,
         "w": 6,
-        "r": 7,
+        "r": 8,
         "p": 3,
         "gz": 29,
         "gs": 17,
         "bilans": 12,
-        "pkt": 25,
-        "poz": 6
-      },
-      {
-        "druzyna": "Aston Villa",
-        "m": 16,
-        "w": 6,
-        "r": 7,
-        "p": 3,
-        "gz": 29,
-        "gs": 23,
-        "bilans": 6,
-        "pkt": 25,
+        "pkt": 26,
         "poz": 7
       },
       {
@@ -129,27 +129,27 @@
         "poz": 10
       },
       {
-        "druzyna": "Bournemouth",
-        "m": 16,
+        "druzyna": "Spurs",
+        "m": 17,
         "w": 6,
         "r": 5,
-        "p": 5,
-        "gz": 22,
-        "gs": 22,
-        "bilans": 0,
+        "p": 6,
+        "gz": 18,
+        "gs": 17,
+        "bilans": 1,
         "pkt": 23,
         "poz": 11
       },
       {
-        "druzyna": "Spurs",
-        "m": 16,
-        "w": 5,
+        "druzyna": "Bournemouth",
+        "m": 17,
+        "w": 6,
         "r": 5,
         "p": 6,
-        "gz": 17,
-        "gs": 17,
-        "bilans": 0,
-        "pkt": 20,
+        "gz": 22,
+        "gs": 23,
+        "bilans": -1,
+        "pkt": 23,
         "poz": 12
       },
       {
@@ -166,15 +166,27 @@
       },
       {
         "druzyna": "Everton",
-        "m": 16,
+        "m": 17,
         "w": 4,
         "r": 6,
-        "p": 6,
+        "p": 7,
         "gz": 18,
-        "gs": 23,
-        "bilans": -5,
+        "gs": 25,
+        "bilans": -7,
         "pkt": 18,
         "poz": 14
+      },
+      {
+        "druzyna": "Sunderland",
+        "m": 17,
+        "w": 4,
+        "r": 5,
+        "p": 8,
+        "gz": 16,
+        "gs": 25,
+        "bilans": -9,
+        "pkt": 17,
+        "poz": 15
       },
       {
         "druzyna": "Coventry City",
@@ -186,31 +198,31 @@
         "gs": 34,
         "bilans": -17,
         "pkt": 16,
-        "poz": 15
-      },
-      {
-        "druzyna": "Sunderland",
-        "m": 16,
-        "w": 3,
-        "r": 5,
-        "p": 8,
-        "gz": 14,
-        "gs": 25,
-        "bilans": -11,
-        "pkt": 14,
         "poz": 16
       },
       {
         "druzyna": "Fulham",
-        "m": 16,
+        "m": 17,
         "w": 2,
         "r": 7,
-        "p": 7,
+        "p": 8,
         "gz": 15,
-        "gs": 23,
-        "bilans": -8,
+        "gs": 27,
+        "bilans": -12,
         "pkt": 13,
         "poz": 17
+      },
+      {
+        "druzyna": "Ipswich Town",
+        "m": 17,
+        "w": 3,
+        "r": 4,
+        "p": 10,
+        "gz": 18,
+        "gs": 35,
+        "bilans": -17,
+        "pkt": 13,
+        "poz": 18
       },
       {
         "druzyna": "Crystal Palace",
@@ -221,18 +233,6 @@
         "gz": 22,
         "gs": 38,
         "bilans": -16,
-        "pkt": 12,
-        "poz": 18
-      },
-      {
-        "druzyna": "Ipswich Town",
-        "m": 16,
-        "w": 3,
-        "r": 3,
-        "p": 10,
-        "gz": 18,
-        "gs": 35,
-        "bilans": -17,
         "pkt": 12,
         "poz": 19
       },
@@ -256,17 +256,17 @@
         "nazwisko_skrot": "Van Hecke",
         "pozycja": "SO",
         "statystyki_sezonu": {
-          "minuty": 1305,
+          "minuty": 1395,
           "gole": 2,
           "asysty": 0,
-          "czyste_konta": 6,
+          "czyste_konta": 7,
           "wpuszczone_gole": 15,
           "obrony": 0,
           "xg": 1.97,
-          "xa": 0.98,
+          "xa": 0.99,
           "zolta_kartka": 3,
           "czerwona_kartka": 0,
-          "bps": 265
+          "bps": 298
         }
       },
       {
@@ -332,17 +332,17 @@
         "nazwisko_skrot": "Tonali",
         "pozycja": "DP_SP",
         "statystyki_sezonu": {
-          "minuty": 1237,
+          "minuty": 1327,
           "gole": 0,
           "asysty": 1,
-          "czyste_konta": 5,
+          "czyste_konta": 6,
           "wpuszczone_gole": 15,
           "obrony": 0,
-          "xg": 1.45,
-          "xa": 1.97,
-          "zolta_kartka": 2,
+          "xg": 1.57,
+          "xa": 1.98,
+          "zolta_kartka": 3,
           "czerwona_kartka": 0,
-          "bps": 241
+          "bps": 257
         }
       },
       {
@@ -389,17 +389,17 @@
         "nazwisko_skrot": "Kinsky",
         "pozycja": "BR",
         "statystyki_sezonu": {
-          "minuty": 1440,
+          "minuty": 1530,
           "gole": 0,
           "asysty": 0,
-          "czyste_konta": 6,
+          "czyste_konta": 7,
           "wpuszczone_gole": 17,
-          "obrony": 42,
+          "obrony": 45,
           "xg": 0.0,
           "xa": 0.0,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
-          "bps": 278
+          "bps": 312
         }
       },
       {
@@ -446,17 +446,17 @@
         "nazwisko_skrot": "Pedro Porro",
         "pozycja": "BO",
         "statystyki_sezonu": {
-          "minuty": 735,
+          "minuty": 825,
           "gole": 0,
           "asysty": 1,
-          "czyste_konta": 3,
+          "czyste_konta": 4,
           "wpuszczone_gole": 8,
           "obrony": 0,
-          "xg": 1.29,
-          "xa": 1.19,
-          "zolta_kartka": 2,
+          "xg": 1.38,
+          "xa": 1.5,
+          "zolta_kartka": 3,
           "czerwona_kartka": 0,
-          "bps": 133
+          "bps": 161
         }
       },
       {
@@ -503,17 +503,17 @@
         "nazwisko_skrot": "Van de Ven",
         "pozycja": "SO",
         "statystyki_sezonu": {
-          "minuty": 1186,
+          "minuty": 1276,
           "gole": 0,
           "asysty": 0,
-          "czyste_konta": 5,
+          "czyste_konta": 6,
           "wpuszczone_gole": 13,
           "obrony": 0,
           "xg": 0.76,
-          "xa": 0.34,
+          "xa": 0.35,
           "zolta_kartka": 4,
           "czerwona_kartka": 0,
-          "bps": 222
+          "bps": 245
         }
       },
       {
@@ -541,17 +541,17 @@
         "nazwisko_skrot": "Udogie",
         "pozycja": "BO",
         "statystyki_sezonu": {
-          "minuty": 361,
+          "minuty": 451,
           "gole": 0,
           "asysty": 0,
-          "czyste_konta": 2,
+          "czyste_konta": 3,
           "wpuszczone_gole": 4,
           "obrony": 0,
           "xg": 0.0,
-          "xa": 0.86,
+          "xa": 0.87,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 76
+          "bps": 100
         }
       },
       {
@@ -655,17 +655,17 @@
         "nazwisko_skrot": "Kudus",
         "pozycja": "SKR",
         "statystyki_sezonu": {
-          "minuty": 1012,
+          "minuty": 1092,
           "gole": 1,
           "asysty": 4,
-          "czyste_konta": 5,
+          "czyste_konta": 6,
           "wpuszczone_gole": 10,
           "obrony": 0,
-          "xg": 1.72,
-          "xa": 1.47,
+          "xg": 1.79,
+          "xa": 1.51,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 252
+          "bps": 265
         }
       },
       {
@@ -693,17 +693,17 @@
         "nazwisko_skrot": "Tel",
         "pozycja": "N",
         "statystyki_sezonu": {
-          "minuty": 565,
+          "minuty": 581,
           "gole": 1,
           "asysty": 0,
           "czyste_konta": 3,
           "wpuszczone_gole": 5,
           "obrony": 0,
-          "xg": 0.78,
+          "xg": 0.85,
           "xa": 0.56,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 121
+          "bps": 127
         }
       },
       {
@@ -712,17 +712,17 @@
         "nazwisko_skrot": "Maddison",
         "pozycja": "SPO",
         "statystyki_sezonu": {
-          "minuty": 565,
-          "gole": 4,
+          "minuty": 638,
+          "gole": 5,
           "asysty": 0,
-          "czyste_konta": 3,
+          "czyste_konta": 4,
           "wpuszczone_gole": 7,
           "obrony": 0,
-          "xg": 1.95,
-          "xa": 1.1,
+          "xg": 2.49,
+          "xa": 1.13,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 197
+          "bps": 235
         }
       },
       {
@@ -788,7 +788,7 @@
         "nazwisko_skrot": "Gallagher",
         "pozycja": "DP_SP",
         "statystyki_sezonu": {
-          "minuty": 470,
+          "minuty": 471,
           "gole": 1,
           "asysty": 0,
           "czyste_konta": 2,
@@ -798,7 +798,7 @@
           "xa": 0.33,
           "zolta_kartka": 3,
           "czerwona_kartka": 0,
-          "bps": 100
+          "bps": 102
         }
       },
       {
@@ -807,7 +807,7 @@
         "nazwisko_skrot": "Bergvall",
         "pozycja": "DP_SP",
         "statystyki_sezonu": {
-          "minuty": 234,
+          "minuty": 250,
           "gole": 1,
           "asysty": 0,
           "czyste_konta": 1,
@@ -817,7 +817,7 @@
           "xa": 0.31,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
-          "bps": 55
+          "bps": 57
         }
       },
       {
@@ -826,7 +826,7 @@
         "nazwisko_skrot": "Kulusevski",
         "pozycja": "SKR",
         "statystyki_sezonu": {
-          "minuty": 74,
+          "minuty": 83,
           "gole": 0,
           "asysty": 0,
           "czyste_konta": 0,
@@ -836,7 +836,7 @@
           "xa": 0.09,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
-          "bps": 43
+          "bps": 45
         }
       },
       {
@@ -845,7 +845,7 @@
         "nazwisko_skrot": "Gray",
         "pozycja": "DP_SP",
         "statystyki_sezonu": {
-          "minuty": 973,
+          "minuty": 974,
           "gole": 1,
           "asysty": 0,
           "czyste_konta": 3,
@@ -855,7 +855,7 @@
           "xa": 0.77,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 190
+          "bps": 193
         }
       },
       {
@@ -902,17 +902,17 @@
         "nazwisko_skrot": "Fernandes",
         "pozycja": "DP_SP",
         "statystyki_sezonu": {
-          "minuty": 784,
+          "minuty": 874,
           "gole": 0,
           "asysty": 1,
-          "czyste_konta": 5,
+          "czyste_konta": 6,
           "wpuszczone_gole": 7,
           "obrony": 0,
           "xg": 0.38,
-          "xa": 1.09,
+          "xa": 1.14,
           "zolta_kartka": 4,
           "czerwona_kartka": 0,
-          "bps": 174
+          "bps": 194
         }
       },
       {
@@ -921,17 +921,17 @@
         "nazwisko_skrot": "Solanke",
         "pozycja": "N",
         "statystyki_sezonu": {
-          "minuty": 908,
+          "minuty": 998,
           "gole": 2,
           "asysty": 1,
-          "czyste_konta": 4,
+          "czyste_konta": 5,
           "wpuszczone_gole": 9,
           "obrony": 0,
-          "xg": 4.39,
-          "xa": 0.37,
+          "xg": 4.57,
+          "xa": 0.46,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 153
+          "bps": 161
         }
       },
       {
@@ -997,17 +997,17 @@
         "nazwisko_skrot": "Williams-Barnett",
         "pozycja": "SKR",
         "statystyki_sezonu": {
-          "minuty": 340,
+          "minuty": 413,
           "gole": 1,
           "asysty": 1,
-          "czyste_konta": 1,
+          "czyste_konta": 2,
           "wpuszczone_gole": 4,
           "obrony": 0,
-          "xg": 1.19,
-          "xa": 0.66,
+          "xg": 1.22,
+          "xa": 0.67,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 105
+          "bps": 112
         }
       },
       {
@@ -1231,9 +1231,9 @@
         "gosc": "Bournemouth",
         "rywal": "Bournemouth",
         "u_siebie": true,
-        "gole_gospodarz": null,
-        "gole_gosc": null,
-        "status": "zaplanowany"
+        "gole_gospodarz": 1,
+        "gole_gosc": 0,
+        "status": "zakonczony"
       },
       {
         "id_fpl": 180,
@@ -1489,6 +1489,660 @@
       }
     ],
     "historia_meczow_szczegolowa": [
+      {
+        "id_meczu": 170,
+        "data": "2026-12-26T15:00:00Z",
+        "gospodarz": "Spurs",
+        "gosc": "Bournemouth",
+        "gole_gospodarz": 1,
+        "gole_gosc": 0,
+        "formacja": "4-2-3-1",
+        "trener": "Roberto De Zerbi",
+        "sklad_xi": [
+          {
+            "id": 112,
+            "nazwa": "Jan Paul van Hecke",
+            "numer": null,
+            "pozycja": "SO",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 3,
+              "przechwyty": 11,
+              "bps": 33,
+              "xg": 0.0,
+              "xa": 0.01,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 8.2,
+              "pozytywy_suma": 16,
+              "bledy_suma": 0,
+              "bilans": 16,
+              "pozytywy_lista": [
+                "Czyste konto w defensywie",
+                "Interwencje obronne i odbiory: 14",
+                "Dominacja w budowaniu akcji (BPS: 33)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "2:2"
+          },
+          {
+            "id": 455,
+            "nazwa": "Sandro Tonali",
+            "numer": null,
+            "pozycja": "DP_SP",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 1,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 1,
+              "przechwyty": 3,
+              "bps": 16,
+              "xg": 0.12,
+              "xa": 0.01,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.7,
+              "pozytywy_suma": 6,
+              "bledy_suma": 1,
+              "bilans": 5,
+              "pozytywy_lista": [
+                "Odbiory i przechwyty: 4",
+                "Stabilna gra w rozegraniu (BPS: 16)",
+                "Zabezpieczenie środka (czyste konto)"
+              ],
+              "bledy_lista": [
+                "Żółta kartka"
+              ]
+            },
+            "siatka_boiska": "3:1"
+          },
+          {
+            "id": 496,
+            "nazwa": "Antonín Kinský",
+            "numer": null,
+            "pozycja": "BR",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 3,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 3,
+              "bps": 34,
+              "xg": 0.0,
+              "xa": 0.0,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 8.2,
+              "pozytywy_suma": 5,
+              "bledy_suma": 0,
+              "bilans": 5,
+              "pozytywy_lista": [
+                "Obrony bramkarskie: 3",
+                "Czyste konto",
+                "Pewne wyprowadzenie i gra (BPS: 34)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "1:1"
+          },
+          {
+            "id": 499,
+            "nazwa": "Pedro Porro Sauceda",
+            "numer": null,
+            "pozycja": "BO",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 1,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 2,
+              "przechwyty": 7,
+              "bps": 28,
+              "xg": 0.09,
+              "xa": 0.31,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 8.0,
+              "pozytywy_suma": 12,
+              "bledy_suma": 1,
+              "bilans": 11,
+              "pozytywy_lista": [
+                "Kreacja z bocznego sektora (xA: 0.31)",
+                "Czyste konto",
+                "Odbiory i interwencje: 9",
+                "Wysoki wpływ na grę (BPS: 28)"
+              ],
+              "bledy_lista": [
+                "Żółta kartka"
+              ]
+            },
+            "siatka_boiska": "2:1"
+          },
+          {
+            "id": 503,
+            "nazwa": "Micky van de Ven",
+            "numer": null,
+            "pozycja": "SO",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 1,
+              "przechwyty": 5,
+              "bps": 23,
+              "xg": 0.0,
+              "xa": 0.01,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 7.7,
+              "pozytywy_suma": 8,
+              "bledy_suma": 0,
+              "bilans": 8,
+              "pozytywy_lista": [
+                "Czyste konto w defensywie",
+                "Interwencje obronne i odbiory: 6",
+                "Solidne wyprowadzenie piłki (BPS: 23)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "2:3"
+          },
+          {
+            "id": 506,
+            "nazwa": "Destiny Udogie",
+            "numer": null,
+            "pozycja": "BO",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 6,
+              "przechwyty": 4,
+              "bps": 24,
+              "xg": 0.0,
+              "xa": 0.01,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 7.9,
+              "pozytywy_suma": 12,
+              "bledy_suma": 0,
+              "bilans": 12,
+              "pozytywy_lista": [
+                "Czyste konto",
+                "Odbiory i interwencje: 10",
+                "Wysoki wpływ na grę (BPS: 24)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "2:4"
+          },
+          {
+            "id": 512,
+            "nazwa": "Mohammed Kudus",
+            "numer": null,
+            "pozycja": "SKR",
+            "statystyki": {
+              "minuty": 80,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 2,
+              "przechwyty": 0,
+              "bps": 13,
+              "xg": 0.07,
+              "xa": 0.04,
+              "xgc": 1.0,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.0,
+              "pozytywy_suma": 0,
+              "bledy_suma": 0,
+              "bilans": 0,
+              "pozytywy_lista": [],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "4:1"
+          },
+          {
+            "id": 515,
+            "nazwa": "James Maddison",
+            "numer": null,
+            "pozycja": "SPO",
+            "statystyki": {
+              "minuty": 73,
+              "gole": 1,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 3,
+              "przechwyty": 2,
+              "bps": 38,
+              "xg": 0.54,
+              "xa": 0.03,
+              "xgc": 1.0,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 7.8,
+              "pozytywy_suma": 3,
+              "bledy_suma": 0,
+              "bilans": 3,
+              "pozytywy_lista": [
+                "Gole: 1",
+                "Zagrożenie bramkowe (xG: 0.54)",
+                "Wysoki wpływ na ofensywę (BPS: 38)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "4:2"
+          },
+          {
+            "id": 525,
+            "nazwa": "Mateus Fernandes",
+            "numer": null,
+            "pozycja": "DP_SP",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 3,
+              "przechwyty": 7,
+              "bps": 20,
+              "xg": 0.0,
+              "xa": 0.05,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 7.5,
+              "pozytywy_suma": 12,
+              "bledy_suma": 0,
+              "bilans": 12,
+              "pozytywy_lista": [
+                "Odbiory i przechwyty: 10",
+                "Stabilna gra w rozegraniu (BPS: 20)",
+                "Zabezpieczenie środka (czyste konto)"
+              ],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "3:2"
+          },
+          {
+            "id": 526,
+            "nazwa": "Dominic Solanke-Mitchell",
+            "numer": null,
+            "pozycja": "N",
+            "statystyki": {
+              "minuty": 90,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 2,
+              "bps": 8,
+              "xg": 0.18,
+              "xa": 0.09,
+              "xgc": 1.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.0,
+              "pozytywy_suma": 0,
+              "bledy_suma": 0,
+              "bilans": 0,
+              "pozytywy_lista": [],
+              "bledy_lista": []
+            },
+            "siatka_boiska": "5:1"
+          },
+          {
+            "id": 601,
+            "nazwa": "Luca Williams-Barnett",
+            "numer": null,
+            "pozycja": "SKR",
+            "statystyki": {
+              "minuty": 73,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 1,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 1,
+              "przechwyty": 0,
+              "bps": 7,
+              "xg": 0.03,
+              "xa": 0.01,
+              "xgc": 1.0,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 5.6,
+              "pozytywy_suma": 0,
+              "bledy_suma": 1,
+              "bilans": -1,
+              "pozytywy_lista": [],
+              "bledy_lista": [
+                "Niska skuteczność w ataku (BPS: 7)"
+              ]
+            },
+            "siatka_boiska": "4:3"
+          }
+        ],
+        "rezerwowi": [
+          {
+            "id": 514,
+            "nazwa": "Mathys Tel",
+            "numer": null,
+            "pozycja": "N",
+            "statystyki": {
+              "minuty": 16,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 0,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 0,
+              "bps": 6,
+              "xg": 0.07,
+              "xa": 0.0,
+              "xgc": 0.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.0,
+              "pozytywy_suma": 0,
+              "bledy_suma": 0,
+              "bilans": 0,
+              "pozytywy_lista": [],
+              "bledy_lista": []
+            },
+            "zagral": true,
+            "minuta_wejscia": 74
+          },
+          {
+            "id": 519,
+            "nazwa": "Conor Gallagher",
+            "numer": null,
+            "pozycja": "DP_SP",
+            "statystyki": {
+              "minuty": 1,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 0,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 1,
+              "przechwyty": 0,
+              "bps": 2,
+              "xg": 0.0,
+              "xa": 0.0,
+              "xgc": 0.0,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.1,
+              "pozytywy_suma": 1,
+              "bledy_suma": 0,
+              "bilans": 1,
+              "pozytywy_lista": [
+                "Odbiory i przechwyty: 1"
+              ],
+              "bledy_lista": []
+            },
+            "zagral": true,
+            "minuta_wejscia": 89
+          },
+          {
+            "id": 520,
+            "nazwa": "Lucas Bergvall",
+            "numer": null,
+            "pozycja": "DP_SP",
+            "statystyki": {
+              "minuty": 16,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 0,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 1,
+              "bps": 2,
+              "xg": 0.0,
+              "xa": 0.0,
+              "xgc": 0.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.1,
+              "pozytywy_suma": 1,
+              "bledy_suma": 0,
+              "bilans": 1,
+              "pozytywy_lista": [
+                "Odbiory i przechwyty: 1"
+              ],
+              "bledy_lista": []
+            },
+            "zagral": true,
+            "minuta_wejscia": 74
+          },
+          {
+            "id": 521,
+            "nazwa": "Dejan Kulusevski",
+            "numer": null,
+            "pozycja": "SKR",
+            "statystyki": {
+              "minuty": 9,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 0,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 1,
+              "bps": 2,
+              "xg": 0.0,
+              "xa": 0.0,
+              "xgc": 0.22,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.0,
+              "pozytywy_suma": 0,
+              "bledy_suma": 0,
+              "bilans": 0,
+              "pozytywy_lista": [],
+              "bledy_lista": []
+            },
+            "zagral": true,
+            "minuta_wejscia": 81
+          },
+          {
+            "id": 522,
+            "nazwa": "Archie Gray",
+            "numer": null,
+            "pozycja": "DP_SP",
+            "statystyki": {
+              "minuty": 1,
+              "gole": 0,
+              "asysty": 0,
+              "czyste_konto": 0,
+              "wpuszczone_gole": 0,
+              "obrony": 0,
+              "zolta_kartka": 0,
+              "czerwona_kartka": 0,
+              "samoboj": 0,
+              "karny_obroniony": 0,
+              "karny_nietrafiony": 0,
+              "odbiory": 0,
+              "przechwyty": 0,
+              "bps": 3,
+              "xg": 0.0,
+              "xa": 0.0,
+              "xgc": 0.0,
+              "creativity": 0.0,
+              "threat": 0.0,
+              "influence": 0.0
+            },
+            "algorytm": {
+              "ocena": 6.0,
+              "pozytywy_suma": 0,
+              "bledy_suma": 0,
+              "bilans": 0,
+              "pozytywy_lista": [],
+              "bledy_lista": []
+            },
+            "zagral": true,
+            "minuta_wejscia": 89
+          }
+        ]
+      },
       {
         "id_meczu": 157,
         "data": "2026-12-19T17:30:00Z",
@@ -4023,661 +4677,6 @@
             "minuta_wejscia": 84
           }
         ]
-      },
-      {
-        "id_meczu": 120,
-        "data": "2026-11-29T14:05:00Z",
-        "gospodarz": "Sunderland",
-        "gosc": "Spurs",
-        "gole_gospodarz": 0,
-        "gole_gosc": 2,
-        "formacja": "3-3-2-2",
-        "trener": "Roberto De Zerbi",
-        "sklad_xi": [
-          {
-            "id": 112,
-            "nazwa": "Jan Paul van Hecke",
-            "numer": null,
-            "pozycja": "SO",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 8,
-              "bps": 29,
-              "xg": 0.02,
-              "xa": 0.11,
-              "xgc": 0.71,
-              "creativity": 20.3,
-              "threat": 1.0,
-              "influence": 29.4
-            },
-            "algorytm": {
-              "ocena": 8.2,
-              "pozytywy_suma": 11,
-              "bledy_suma": 0,
-              "bilans": 11,
-              "pozytywy_lista": [
-                "Czyste konto w defensywie",
-                "Interwencje obronne i odbiory: 9",
-                "Dominacja w budowaniu akcji (BPS: 29)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "2:2"
-          },
-          {
-            "id": 401,
-            "nazwa": "Omar Marmoush",
-            "numer": null,
-            "pozycja": "N",
-            "statystyki": {
-              "minuty": 70,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 0,
-              "bps": 14,
-              "xg": 0.02,
-              "xa": 0.08,
-              "xgc": 0.54,
-              "creativity": 9.0,
-              "threat": 11.0,
-              "influence": 2.2
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "5:1"
-          },
-          {
-            "id": 455,
-            "nazwa": "Sandro Tonali",
-            "numer": null,
-            "pozycja": "DP_SP",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 3,
-              "bps": 17,
-              "xg": 0.59,
-              "xa": 0.16,
-              "xgc": 0.71,
-              "creativity": 48.3,
-              "threat": 39.0,
-              "influence": 23.4
-            },
-            "algorytm": {
-              "ocena": 7.5,
-              "pozytywy_suma": 7,
-              "bledy_suma": 0,
-              "bilans": 7,
-              "pozytywy_lista": [
-                "Progresywne podania (Kreacja: 48)",
-                "Odbiory i przechwyty: 4",
-                "Stabilna gra w rozegraniu (BPS: 17)",
-                "Zabezpieczenie środka (czyste konto)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "3:1"
-          },
-          {
-            "id": 496,
-            "nazwa": "Antonín Kinský",
-            "numer": null,
-            "pozycja": "BR",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 1,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 0,
-              "bps": 28,
-              "xg": 0.0,
-              "xa": 0.0,
-              "xgc": 0.71,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 13.2
-            },
-            "algorytm": {
-              "ocena": 7.5,
-              "pozytywy_suma": 3,
-              "bledy_suma": 0,
-              "bilans": 3,
-              "pozytywy_lista": [
-                "Obrony bramkarskie: 1",
-                "Czyste konto",
-                "Pewne wyprowadzenie i gra (BPS: 28)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "1:1"
-          },
-          {
-            "id": 502,
-            "nazwa": "Andrew Robertson",
-            "numer": null,
-            "pozycja": "BO",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 1,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 2,
-              "bps": 39,
-              "xg": 0.0,
-              "xa": 0.52,
-              "xgc": 0.71,
-              "creativity": 27.3,
-              "threat": 8.0,
-              "influence": 24.6
-            },
-            "algorytm": {
-              "ocena": 8.7,
-              "pozytywy_suma": 7,
-              "bledy_suma": 0,
-              "bilans": 7,
-              "pozytywy_lista": [
-                "Asysty: 1",
-                "Kreacja z bocznego sektora (xA: 0.52)",
-                "Czyste konto",
-                "Odbiory i interwencje: 3",
-                "Wysoki wpływ na grę (BPS: 39)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "2:1"
-          },
-          {
-            "id": 503,
-            "nazwa": "Micky van de Ven",
-            "numer": null,
-            "pozycja": "SO",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 1,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 4,
-              "bps": 24,
-              "xg": 0.03,
-              "xa": 0.06,
-              "xgc": 0.71,
-              "creativity": 18.1,
-              "threat": 1.0,
-              "influence": 23.2
-            },
-            "algorytm": {
-              "ocena": 7.5,
-              "pozytywy_suma": 7,
-              "bledy_suma": 1,
-              "bilans": 6,
-              "pozytywy_lista": [
-                "Czyste konto w defensywie",
-                "Interwencje obronne i odbiory: 5",
-                "Dominacja w budowaniu akcji (BPS: 24)"
-              ],
-              "bledy_lista": [
-                "Żółta kartka"
-              ]
-            },
-            "siatka_boiska": "2:3"
-          },
-          {
-            "id": 512,
-            "nazwa": "Mohammed Kudus",
-            "numer": null,
-            "pozycja": "SKR",
-            "statystyki": {
-              "minuty": 75,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 0,
-              "bps": 15,
-              "xg": 0.02,
-              "xa": 0.09,
-              "xgc": 0.61,
-              "creativity": 9.9,
-              "threat": 12.0,
-              "influence": 2.8
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "4:1"
-          },
-          {
-            "id": 515,
-            "nazwa": "James Maddison",
-            "numer": null,
-            "pozycja": "SPO",
-            "statystyki": {
-              "minuty": 70,
-              "gole": 2,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 2,
-              "bps": 55,
-              "xg": 0.55,
-              "xa": 0.04,
-              "xgc": 0.54,
-              "creativity": 14.3,
-              "threat": 47.0,
-              "influence": 70.2
-            },
-            "algorytm": {
-              "ocena": 8.8,
-              "pozytywy_suma": 4,
-              "bledy_suma": 0,
-              "bilans": 4,
-              "pozytywy_lista": [
-                "Gole: 2",
-                "Zagrożenie bramkowe (xG: 0.55)",
-                "Wysoki wpływ na ofensywę (BPS: 55)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "4:2"
-          },
-          {
-            "id": 516,
-            "nazwa": "Rodrigo Bentancur",
-            "numer": null,
-            "pozycja": "DP_SP",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 1,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 3,
-              "bps": 9,
-              "xg": 0.1,
-              "xa": 0.03,
-              "xgc": 0.71,
-              "creativity": 18.3,
-              "threat": 21.0,
-              "influence": 12.0
-            },
-            "algorytm": {
-              "ocena": 5.8,
-              "pozytywy_suma": 4,
-              "bledy_suma": 2,
-              "bilans": 2,
-              "pozytywy_lista": [
-                "Odbiory i przechwyty: 3",
-                "Zabezpieczenie środka (czyste konto)"
-              ],
-              "bledy_lista": [
-                "Niska kontrola środka pola (BPS: 9)",
-                "Żółta kartka"
-              ]
-            },
-            "siatka_boiska": "3:2"
-          },
-          {
-            "id": 522,
-            "nazwa": "Archie Gray",
-            "numer": null,
-            "pozycja": "DP_SP",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 3,
-              "przechwyty": 6,
-              "bps": 23,
-              "xg": 0.0,
-              "xa": 0.55,
-              "xgc": 0.71,
-              "creativity": 14.8,
-              "threat": 2.0,
-              "influence": 18.6
-            },
-            "algorytm": {
-              "ocena": 8.2,
-              "pozytywy_suma": 12,
-              "bledy_suma": 0,
-              "bilans": 12,
-              "pozytywy_lista": [
-                "Progresywne podania (Kreacja: 15)",
-                "Odbiory i przechwyty: 9",
-                "Kontrola tempa w środku pola (BPS: 23)",
-                "Zabezpieczenie środka (czyste konto)"
-              ],
-              "bledy_lista": []
-            },
-            "siatka_boiska": "3:3"
-          },
-          {
-            "id": 526,
-            "nazwa": "Dominic Solanke-Mitchell",
-            "numer": null,
-            "pozycja": "N",
-            "statystyki": {
-              "minuty": 90,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 1,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 2,
-              "bps": 4,
-              "xg": 0.06,
-              "xa": 0.0,
-              "xgc": 0.71,
-              "creativity": 4.8,
-              "threat": 10.0,
-              "influence": 5.6
-            },
-            "algorytm": {
-              "ocena": 5.6,
-              "pozytywy_suma": 0,
-              "bledy_suma": 1,
-              "bilans": -1,
-              "pozytywy_lista": [],
-              "bledy_lista": [
-                "Odcięty od gry (BPS: 4)"
-              ]
-            },
-            "siatka_boiska": "5:2"
-          }
-        ],
-        "rezerwowi": [
-          {
-            "id": 506,
-            "nazwa": "Destiny Udogie",
-            "numer": null,
-            "pozycja": "BO",
-            "statystyki": {
-              "minuty": 1,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 0,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 1,
-              "bps": 3,
-              "xg": 0.0,
-              "xa": 0.01,
-              "xgc": 0.0,
-              "creativity": 0.7,
-              "threat": 2.0,
-              "influence": 1.8
-            },
-            "algorytm": {
-              "ocena": 6.1,
-              "pozytywy_suma": 1,
-              "bledy_suma": 0,
-              "bilans": 1,
-              "pozytywy_lista": [
-                "Odbiory i interwencje: 1"
-              ],
-              "bledy_lista": []
-            },
-            "zagral": true,
-            "minuta_wejscia": 89
-          },
-          {
-            "id": 519,
-            "nazwa": "Conor Gallagher",
-            "numer": null,
-            "pozycja": "DP_SP",
-            "statystyki": {
-              "minuty": 19,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 0,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 0,
-              "bps": 2,
-              "xg": 0.0,
-              "xa": 0.07,
-              "xgc": 0.17,
-              "creativity": 18.2,
-              "threat": 0.0,
-              "influence": 0.8
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "zagral": true,
-            "minuta_wejscia": 71
-          },
-          {
-            "id": 521,
-            "nazwa": "Dejan Kulusevski",
-            "numer": null,
-            "pozycja": "SKR",
-            "statystyki": {
-              "minuty": 14,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 0,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 0,
-              "bps": 3,
-              "xg": 0.0,
-              "xa": 0.02,
-              "xgc": 0.1,
-              "creativity": 1.5,
-              "threat": 2.0,
-              "influence": 0.0
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "zagral": true,
-            "minuta_wejscia": 76
-          },
-          {
-            "id": 525,
-            "nazwa": "Mateus Fernandes",
-            "numer": null,
-            "pozycja": "DP_SP",
-            "statystyki": {
-              "minuty": 1,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 0,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 0,
-              "przechwyty": 0,
-              "bps": 3,
-              "xg": 0.0,
-              "xa": 0.0,
-              "xgc": 0.0,
-              "creativity": 1.1,
-              "threat": 0.0,
-              "influence": 0.6
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "zagral": true,
-            "minuta_wejscia": 89
-          },
-          {
-            "id": 601,
-            "nazwa": "Luca Williams-Barnett",
-            "numer": null,
-            "pozycja": "SKR",
-            "statystyki": {
-              "minuty": 19,
-              "gole": 0,
-              "asysty": 0,
-              "czyste_konto": 0,
-              "wpuszczone_gole": 0,
-              "obrony": 0,
-              "zolta_kartka": 0,
-              "czerwona_kartka": 0,
-              "samoboj": 0,
-              "karny_obroniony": 0,
-              "karny_nietrafiony": 0,
-              "odbiory": 1,
-              "przechwyty": 0,
-              "bps": 7,
-              "xg": 0.0,
-              "xa": 0.01,
-              "xgc": 0.17,
-              "creativity": 2.6,
-              "threat": 6.0,
-              "influence": 4.2
-            },
-            "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
-              "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
-              "bledy_lista": []
-            },
-            "zagral": true,
-            "minuta_wejscia": 71
-          }
-        ]
       }
     ],
     "ranking_pozytywy_vs_bledy": [
@@ -4685,55 +4684,55 @@
         "nazwa": "James Maddison",
         "pozycja": "SPO",
         "mecze": 4,
-        "srednia_ocena": 7.4,
-        "pozytywy_suma": 11,
+        "srednia_ocena": 7.15,
+        "pozytywy_suma": 10,
         "bledy_suma": 2,
-        "bilans": 9
-      },
-      {
-        "nazwa": "Andrew Robertson",
-        "pozycja": "BO",
-        "mecze": 5,
-        "srednia_ocena": 7.18,
-        "pozytywy_suma": 26,
-        "bledy_suma": 3,
-        "bilans": 23
+        "bilans": 8
       },
       {
         "nazwa": "Jan Paul van Hecke",
         "pozycja": "SO",
         "mecze": 4,
         "srednia_ocena": 6.9,
-        "pozytywy_suma": 33,
+        "pozytywy_suma": 38,
         "bledy_suma": 3,
-        "bilans": 30
+        "bilans": 35
+      },
+      {
+        "nazwa": "Mateus Fernandes",
+        "pozycja": "DP_SP",
+        "mecze": 3,
+        "srednia_ocena": 6.9,
+        "pozytywy_suma": 27,
+        "bledy_suma": 2,
+        "bilans": 25
       },
       {
         "nazwa": "Micky van de Ven",
         "pozycja": "SO",
         "mecze": 5,
-        "srednia_ocena": 6.82,
-        "pozytywy_suma": 38,
-        "bledy_suma": 5,
-        "bilans": 33
+        "srednia_ocena": 6.86,
+        "pozytywy_suma": 39,
+        "bledy_suma": 4,
+        "bilans": 35
       },
       {
-        "nazwa": "Sandro Tonali",
-        "pozycja": "DP_SP",
+        "nazwa": "Andrew Robertson",
+        "pozycja": "BO",
         "mecze": 4,
-        "srednia_ocena": 6.77,
+        "srednia_ocena": 6.8,
         "pozytywy_suma": 19,
-        "bledy_suma": 2,
-        "bilans": 17
+        "bledy_suma": 3,
+        "bilans": 16
       },
       {
-        "nazwa": "Archie Gray",
-        "pozycja": "DP_SP",
-        "mecze": 4,
-        "srednia_ocena": 6.72,
-        "pozytywy_suma": 20,
-        "bledy_suma": 1,
-        "bilans": 19
+        "nazwa": "Antonín Kinský",
+        "pozycja": "BR",
+        "mecze": 5,
+        "srednia_ocena": 6.68,
+        "pozytywy_suma": 22,
+        "bledy_suma": 8,
+        "bilans": 14
       },
       {
         "nazwa": "Mohammed Kudus",
@@ -4745,22 +4744,22 @@
         "bilans": 5
       },
       {
-        "nazwa": "Antonín Kinský",
-        "pozycja": "BR",
-        "mecze": 5,
-        "srednia_ocena": 6.54,
-        "pozytywy_suma": 20,
-        "bledy_suma": 8,
-        "bilans": 12
+        "nazwa": "Destiny Udogie",
+        "pozycja": "BO",
+        "mecze": 4,
+        "srednia_ocena": 6.62,
+        "pozytywy_suma": 17,
+        "bledy_suma": 0,
+        "bilans": 17
       },
       {
-        "nazwa": "Lucas Bergvall",
+        "nazwa": "Sandro Tonali",
         "pozycja": "DP_SP",
-        "mecze": 3,
-        "srednia_ocena": 6.53,
-        "pozytywy_suma": 3,
-        "bledy_suma": 0,
-        "bilans": 3
+        "mecze": 4,
+        "srednia_ocena": 6.58,
+        "pozytywy_suma": 18,
+        "bledy_suma": 3,
+        "bilans": 15
       },
       {
         "nazwa": "Marcos Senesi Barón",
@@ -4772,49 +4771,58 @@
         "bilans": 11
       },
       {
-        "nazwa": "Mateus Fernandes",
+        "nazwa": "Lucas Bergvall",
         "pozycja": "DP_SP",
-        "mecze": 3,
-        "srednia_ocena": 6.4,
-        "pozytywy_suma": 15,
+        "mecze": 4,
+        "srednia_ocena": 6.43,
+        "pozytywy_suma": 4,
+        "bledy_suma": 0,
+        "bilans": 4
+      },
+      {
+        "nazwa": "Pedro Porro Sauceda",
+        "pozycja": "BO",
+        "mecze": 5,
+        "srednia_ocena": 6.38,
+        "pozytywy_suma": 28,
+        "bledy_suma": 9,
+        "bilans": 19
+      },
+      {
+        "nazwa": "Rodrigo Bentancur",
+        "pozycja": "DP_SP",
+        "mecze": 2,
+        "srednia_ocena": 6.3,
+        "pozytywy_suma": 10,
         "bledy_suma": 2,
-        "bilans": 13
+        "bilans": 8
       },
       {
         "nazwa": "Omar Marmoush",
         "pozycja": "N",
-        "mecze": 5,
-        "srednia_ocena": 6.22,
+        "mecze": 4,
+        "srednia_ocena": 6.28,
         "pozytywy_suma": 2,
         "bledy_suma": 0,
         "bilans": 2
       },
       {
-        "nazwa": "Destiny Udogie",
-        "pozycja": "BO",
-        "mecze": 4,
-        "srednia_ocena": 6.18,
-        "pozytywy_suma": 6,
-        "bledy_suma": 0,
-        "bilans": 6
-      },
-      {
-        "nazwa": "Rodrigo Bentancur",
+        "nazwa": "Archie Gray",
         "pozycja": "DP_SP",
-        "mecze": 3,
-        "srednia_ocena": 6.13,
-        "pozytywy_suma": 14,
-        "bledy_suma": 4,
-        "bilans": 10
+        "mecze": 4,
+        "srednia_ocena": 6.17,
+        "pozytywy_suma": 8,
+        "bledy_suma": 1,
+        "bilans": 7
       },
       {
         "nazwa": "Conor Gallagher",
         "pozycja": "DP_SP",
         "mecze": 2,
-        "srednia_ocena": 6.05,
-        "pozytywy_suma": 1,
+        "srednia_ocena": 6.1,
+        "pozytywy_suma": 2,
         "bledy_suma": 0,
-        "bilans": 1
+        "bilans": 2
       },
       {
         "nazwa": "Dejan Kulusevski",
@@ -4826,22 +4834,13 @@
         "bilans": 0
       },
       {
-        "nazwa": "Luca Williams-Barnett",
-        "pozycja": "SKR",
+        "nazwa": "Dominic Solanke-Mitchell",
+        "pozycja": "N",
         "mecze": 4,
-        "srednia_ocena": 6.0,
-        "pozytywy_suma": 0,
-        "bledy_suma": 0,
+        "srednia_ocena": 5.95,
+        "pozytywy_suma": 3,
+        "bledy_suma": 3,
         "bilans": 0
-      },
-      {
-        "nazwa": "Pedro Porro Sauceda",
-        "pozycja": "BO",
-        "mecze": 4,
-        "srednia_ocena": 5.97,
-        "pozytywy_suma": 16,
-        "bledy_suma": 8,
-        "bilans": 8
       },
       {
         "nazwa": "Tosin Adarabioyo",
@@ -4853,21 +4852,21 @@
         "bilans": 1
       },
       {
-        "nazwa": "Mathys Tel",
-        "pozycja": "N",
-        "mecze": 2,
-        "srednia_ocena": 5.85,
+        "nazwa": "Luca Williams-Barnett",
+        "pozycja": "SKR",
+        "mecze": 4,
+        "srednia_ocena": 5.9,
         "pozytywy_suma": 0,
         "bledy_suma": 1,
         "bilans": -1
       },
       {
-        "nazwa": "Dominic Solanke-Mitchell",
+        "nazwa": "Mathys Tel",
         "pozycja": "N",
-        "mecze": 4,
-        "srednia_ocena": 5.85,
-        "pozytywy_suma": 3,
-        "bledy_suma": 4,
+        "mecze": 3,
+        "srednia_ocena": 5.9,
+        "pozytywy_suma": 0,
+        "bledy_suma": 1,
         "bilans": -1
       }
     ]
