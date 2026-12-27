@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-26 18:37:12 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-27 00:50:49 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -21,6 +21,18 @@
         "poz": 1
       },
       {
+        "druzyna": "Man City",
+        "m": 17,
+        "w": 10,
+        "r": 4,
+        "p": 3,
+        "gz": 34,
+        "gs": 22,
+        "bilans": 12,
+        "pkt": 34,
+        "poz": 2
+      },
+      {
         "druzyna": "Brighton",
         "m": 17,
         "w": 10,
@@ -30,30 +42,18 @@
         "gs": 11,
         "bilans": 25,
         "pkt": 33,
-        "poz": 2
-      },
-      {
-        "druzyna": "Man City",
-        "m": 16,
-        "w": 9,
-        "r": 4,
-        "p": 3,
-        "gz": 32,
-        "gs": 21,
-        "bilans": 11,
-        "pkt": 31,
         "poz": 3
       },
       {
         "druzyna": "Liverpool",
-        "m": 16,
+        "m": 17,
         "w": 8,
-        "r": 5,
+        "r": 6,
         "p": 3,
-        "gz": 23,
-        "gs": 16,
+        "gz": 24,
+        "gs": 17,
         "bilans": 7,
-        "pkt": 29,
+        "pkt": 30,
         "poz": 4
       },
       {
@@ -93,27 +93,27 @@
         "poz": 7
       },
       {
-        "druzyna": "Newcastle",
-        "m": 16,
-        "w": 7,
-        "r": 4,
-        "p": 5,
-        "gz": 25,
-        "gs": 21,
-        "bilans": 4,
+        "druzyna": "Hull City",
+        "m": 17,
+        "w": 6,
+        "r": 7,
+        "p": 4,
+        "gz": 23,
+        "gs": 17,
+        "bilans": 6,
         "pkt": 25,
         "poz": 8
       },
       {
-        "druzyna": "Hull City",
-        "m": 16,
-        "w": 6,
-        "r": 6,
-        "p": 4,
-        "gz": 22,
-        "gs": 16,
-        "bilans": 6,
-        "pkt": 24,
+        "druzyna": "Newcastle",
+        "m": 17,
+        "w": 7,
+        "r": 4,
+        "p": 6,
+        "gz": 26,
+        "gs": 23,
+        "bilans": 3,
+        "pkt": 25,
         "poz": 9
       },
       {
@@ -399,7 +399,7 @@
           "xa": 0.0,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
-          "bps": 312
+          "bps": 314
         }
       },
       {
@@ -452,8 +452,8 @@
           "czyste_konta": 4,
           "wpuszczone_gole": 8,
           "obrony": 0,
-          "xg": 1.38,
-          "xa": 1.5,
+          "xg": 1.41,
+          "xa": 1.45,
           "zolta_kartka": 3,
           "czerwona_kartka": 0,
           "bps": 161
@@ -551,7 +551,7 @@
           "xa": 0.87,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 100
+          "bps": 102
         }
       },
       {
@@ -662,10 +662,10 @@
           "wpuszczone_gole": 10,
           "obrony": 0,
           "xg": 1.79,
-          "xa": 1.51,
+          "xa": 1.53,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 265
+          "bps": 266
         }
       },
       {
@@ -718,11 +718,11 @@
           "czyste_konta": 4,
           "wpuszczone_gole": 7,
           "obrony": 0,
-          "xg": 2.49,
+          "xg": 2.65,
           "xa": 1.13,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 235
+          "bps": 232
         }
       },
       {
@@ -909,10 +909,10 @@
           "wpuszczone_gole": 7,
           "obrony": 0,
           "xg": 0.38,
-          "xa": 1.14,
+          "xa": 1.13,
           "zolta_kartka": 4,
           "czerwona_kartka": 0,
-          "bps": 194
+          "bps": 192
         }
       },
       {
@@ -927,11 +927,11 @@
           "czyste_konta": 5,
           "wpuszczone_gole": 9,
           "obrony": 0,
-          "xg": 4.57,
-          "xa": 0.46,
+          "xg": 4.62,
+          "xa": 0.44,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
-          "bps": 161
+          "bps": 164
         }
       },
       {
@@ -1014,6 +1014,25 @@
         "id_fpl": 671,
         "imie_nazwisko": "Luca Gunter",
         "nazwisko_skrot": "Gunter",
+        "pozycja": "BR",
+        "statystyki_sezonu": {
+          "minuty": 0,
+          "gole": 0,
+          "asysty": 0,
+          "czyste_konta": 0,
+          "wpuszczone_gole": 0,
+          "obrony": 0,
+          "xg": 0.0,
+          "xa": 0.0,
+          "zolta_kartka": 0,
+          "czerwona_kartka": 0,
+          "bps": 0
+        }
+      },
+      {
+        "id_fpl": 689,
+        "imie_nazwisko": "Jacob Knightbridge",
+        "nazwisko_skrot": "Knightbridge",
         "pozycja": "BR",
         "statystyki_sezonu": {
           "minuty": 0,
@@ -1521,7 +1540,7 @@
               "bps": 33,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 1.22,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1562,7 +1581,7 @@
               "bps": 16,
               "xg": 0.12,
               "xa": 0.01,
-              "xgc": 1.22,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1602,10 +1621,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 0,
               "przechwyty": 3,
-              "bps": 34,
+              "bps": 36,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 1.22,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1618,7 +1637,7 @@
               "pozytywy_lista": [
                 "Obrony bramkarskie: 3",
                 "Czyste konto",
-                "Pewne wyprowadzenie i gra (BPS: 34)"
+                "Pewne wyprowadzenie i gra (BPS: 36)"
               ],
               "bledy_lista": []
             },
@@ -1644,9 +1663,9 @@
               "odbiory": 2,
               "przechwyty": 7,
               "bps": 28,
-              "xg": 0.09,
-              "xa": 0.31,
-              "xgc": 1.22,
+              "xg": 0.12,
+              "xa": 0.26,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1657,7 +1676,7 @@
               "bledy_suma": 1,
               "bilans": 11,
               "pozytywy_lista": [
-                "Kreacja z bocznego sektora (xA: 0.31)",
+                "Kreacja z bocznego sektora (xA: 0.26)",
                 "Czyste konto",
                 "Odbiory i interwencje: 9",
                 "Wysoki wpływ na grę (BPS: 28)"
@@ -1690,7 +1709,7 @@
               "bps": 23,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 1.22,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1728,10 +1747,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 6,
               "przechwyty": 4,
-              "bps": 24,
+              "bps": 26,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 1.22,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1744,7 +1763,7 @@
               "pozytywy_lista": [
                 "Czyste konto",
                 "Odbiory i interwencje: 10",
-                "Wysoki wpływ na grę (BPS: 24)"
+                "Wysoki wpływ na grę (BPS: 26)"
               ],
               "bledy_lista": []
             },
@@ -1769,10 +1788,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 2,
               "przechwyty": 0,
-              "bps": 13,
+              "bps": 14,
               "xg": 0.07,
-              "xa": 0.04,
-              "xgc": 1.0,
+              "xa": 0.06,
+              "xgc": 0.73,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1806,10 +1825,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 3,
               "przechwyty": 2,
-              "bps": 38,
-              "xg": 0.54,
+              "bps": 35,
+              "xg": 0.7,
               "xa": 0.03,
-              "xgc": 1.0,
+              "xgc": 0.73,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1821,8 +1840,8 @@
               "bilans": 3,
               "pozytywy_lista": [
                 "Gole: 1",
-                "Zagrożenie bramkowe (xG: 0.54)",
-                "Wysoki wpływ na ofensywę (BPS: 38)"
+                "Zagrożenie bramkowe (xG: 0.70)",
+                "Wysoki wpływ na ofensywę (BPS: 35)"
               ],
               "bledy_lista": []
             },
@@ -1847,10 +1866,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 3,
               "przechwyty": 7,
-              "bps": 20,
+              "bps": 18,
               "xg": 0.0,
-              "xa": 0.05,
-              "xgc": 1.22,
+              "xa": 0.04,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1862,7 +1881,7 @@
               "bilans": 12,
               "pozytywy_lista": [
                 "Odbiory i przechwyty: 10",
-                "Stabilna gra w rozegraniu (BPS: 20)",
+                "Stabilna gra w rozegraniu (BPS: 18)",
                 "Zabezpieczenie środka (czyste konto)"
               ],
               "bledy_lista": []
@@ -1888,10 +1907,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 0,
               "przechwyty": 2,
-              "bps": 8,
-              "xg": 0.18,
-              "xa": 0.09,
-              "xgc": 1.22,
+              "bps": 11,
+              "xg": 0.23,
+              "xa": 0.07,
+              "xgc": 0.96,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1928,7 +1947,7 @@
               "bps": 7,
               "xg": 0.03,
               "xa": 0.01,
-              "xgc": 1.0,
+              "xgc": 0.73,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1969,7 +1988,7 @@
               "bps": 6,
               "xg": 0.07,
               "xa": 0.0,
-              "xgc": 0.22,
+              "xgc": 0.23,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2047,7 +2066,7 @@
               "bps": 2,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 0.22,
+              "xgc": 0.23,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2087,7 +2106,7 @@
               "bps": 2,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 0.22,
+              "xgc": 0.23,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
