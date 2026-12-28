@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-28 07:18:01 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-28 12:53:38 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -1541,9 +1541,9 @@
               "xg": 0.0,
               "xa": 0.01,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 11.0,
+              "threat": 2.0,
+              "influence": 30.8
             },
             "algorytm": {
               "ocena": 8.2,
@@ -1582,9 +1582,9 @@
               "xg": 0.12,
               "xa": 0.01,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 24.5,
+              "threat": 8.0,
+              "influence": 8.0
             },
             "algorytm": {
               "ocena": 6.7,
@@ -1625,9 +1625,9 @@
               "xg": 0.0,
               "xa": 0.0,
               "xgc": 0.96,
-              "creativity": 0.0,
+              "creativity": 10.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 30.2
             },
             "algorytm": {
               "ocena": 8.2,
@@ -1666,9 +1666,9 @@
               "xg": 0.12,
               "xa": 0.26,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 20.3,
+              "threat": 11.0,
+              "influence": 22.8
             },
             "algorytm": {
               "ocena": 8.0,
@@ -1710,9 +1710,9 @@
               "xg": 0.0,
               "xa": 0.01,
               "xgc": 0.96,
-              "creativity": 0.0,
+              "creativity": 1.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 19.2
             },
             "algorytm": {
               "ocena": 7.7,
@@ -1751,9 +1751,9 @@
               "xg": 0.0,
               "xa": 0.01,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 2.2,
+              "threat": 2.0,
+              "influence": 20.2
             },
             "algorytm": {
               "ocena": 7.9,
@@ -1792,9 +1792,9 @@
               "xg": 0.07,
               "xa": 0.06,
               "xgc": 0.73,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 19.7,
+              "threat": 32.0,
+              "influence": 10.0
             },
             "algorytm": {
               "ocena": 6.0,
@@ -1829,9 +1829,9 @@
               "xg": 0.7,
               "xa": 0.03,
               "xgc": 0.73,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 20.0,
+              "threat": 42.0,
+              "influence": 43.8
             },
             "algorytm": {
               "ocena": 7.8,
@@ -1870,9 +1870,9 @@
               "xg": 0.0,
               "xa": 0.04,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 17.9,
+              "threat": 2.0,
+              "influence": 29.8
             },
             "algorytm": {
               "ocena": 7.5,
@@ -1911,16 +1911,18 @@
               "xg": 0.23,
               "xa": 0.07,
               "xgc": 0.96,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 23.6,
+              "threat": 13.0,
+              "influence": 4.2
             },
             "algorytm": {
-              "ocena": 6.0,
-              "pozytywy_suma": 0,
+              "ocena": 6.3,
+              "pozytywy_suma": 1,
               "bledy_suma": 0,
-              "bilans": 0,
-              "pozytywy_lista": [],
+              "bilans": 1,
+              "pozytywy_lista": [
+                "Łączenie gry tyłem do bramki (Kreacja: 24)"
+              ],
               "bledy_lista": []
             },
             "siatka_boiska": "5:1"
@@ -1948,9 +1950,9 @@
               "xg": 0.03,
               "xa": 0.01,
               "xgc": 0.73,
-              "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "creativity": 4.5,
+              "threat": 7.0,
+              "influence": 0.4
             },
             "algorytm": {
               "ocena": 5.6,
@@ -1990,8 +1992,8 @@
               "xa": 0.0,
               "xgc": 0.23,
               "creativity": 0.0,
-              "threat": 0.0,
-              "influence": 0.0
+              "threat": 5.0,
+              "influence": 1.2
             },
             "algorytm": {
               "ocena": 6.0,
@@ -2029,7 +2031,7 @@
               "xgc": 0.0,
               "creativity": 0.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 1.0
             },
             "algorytm": {
               "ocena": 6.1,
@@ -2067,9 +2069,9 @@
               "xg": 0.0,
               "xa": 0.0,
               "xgc": 0.23,
-              "creativity": 0.0,
+              "creativity": 1.3,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 1.4
             },
             "algorytm": {
               "ocena": 6.1,
@@ -2109,7 +2111,7 @@
               "xgc": 0.23,
               "creativity": 0.0,
               "threat": 0.0,
-              "influence": 0.0
+              "influence": 1.0
             },
             "algorytm": {
               "ocena": 6.0,
@@ -4844,21 +4846,21 @@
         "bilans": 2
       },
       {
+        "nazwa": "Dominic Solanke-Mitchell",
+        "pozycja": "N",
+        "mecze": 4,
+        "srednia_ocena": 6.03,
+        "pozytywy_suma": 4,
+        "bledy_suma": 3,
+        "bilans": 1
+      },
+      {
         "nazwa": "Dejan Kulusevski",
         "pozycja": "SKR",
         "mecze": 5,
         "srednia_ocena": 6.0,
         "pozytywy_suma": 0,
         "bledy_suma": 0,
-        "bilans": 0
-      },
-      {
-        "nazwa": "Dominic Solanke-Mitchell",
-        "pozycja": "N",
-        "mecze": 4,
-        "srednia_ocena": 5.95,
-        "pozytywy_suma": 3,
-        "bledy_suma": 3,
         "bilans": 0
       },
       {
