@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-27 18:37:38 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-28 00:55:11 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -10,14 +10,14 @@
     "tabela_pl": [
       {
         "druzyna": "Arsenal",
-        "m": 16,
+        "m": 17,
         "w": 11,
-        "r": 4,
+        "r": 5,
         "p": 1,
-        "gz": 28,
-        "gs": 14,
+        "gz": 29,
+        "gs": 15,
         "bilans": 14,
-        "pkt": 37,
+        "pkt": 38,
         "poz": 1
       },
       {
@@ -225,6 +225,18 @@
         "poz": 18
       },
       {
+        "druzyna": "Crystal Palace",
+        "m": 17,
+        "w": 3,
+        "r": 4,
+        "p": 10,
+        "gz": 23,
+        "gs": 39,
+        "bilans": -16,
+        "pkt": 13,
+        "poz": 19
+      },
+      {
         "druzyna": "Ipswich Town",
         "m": 17,
         "w": 3,
@@ -234,18 +246,6 @@
         "gs": 35,
         "bilans": -17,
         "pkt": 13,
-        "poz": 19
-      },
-      {
-        "druzyna": "Crystal Palace",
-        "m": 16,
-        "w": 3,
-        "r": 3,
-        "p": 10,
-        "gz": 22,
-        "gs": 38,
-        "bilans": -16,
-        "pkt": 12,
         "poz": 20
       }
     ],
