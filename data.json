@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2026-12-30 00:51:27 UTC",
+  "ostatnia_aktualizacja_utc": "2026-12-30 06:58:54 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -453,7 +453,7 @@
           "wpuszczone_gole": 9,
           "obrony": 0,
           "xg": 1.63,
-          "xa": 1.8,
+          "xa": 1.99,
           "zolta_kartka": 4,
           "czerwona_kartka": 0,
           "bps": 167
@@ -699,7 +699,7 @@
           "czyste_konta": 3,
           "wpuszczone_gole": 6,
           "obrony": 0,
-          "xg": 0.89,
+          "xg": 0.87,
           "xa": 0.59,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
@@ -738,7 +738,7 @@
           "wpuszczone_gole": 11,
           "obrony": 0,
           "xg": 0.6,
-          "xa": 0.31,
+          "xa": 0.3,
           "zolta_kartka": 2,
           "czerwona_kartka": 1,
           "bps": 119
@@ -798,7 +798,7 @@
           "xa": 0.34,
           "zolta_kartka": 4,
           "czerwona_kartka": 0,
-          "bps": 101
+          "bps": 105
         }
       },
       {
@@ -813,7 +813,7 @@
           "czyste_konta": 1,
           "wpuszczone_gole": 4,
           "obrony": 0,
-          "xg": 0.26,
+          "xg": 0.46,
           "xa": 0.32,
           "zolta_kartka": 0,
           "czerwona_kartka": 0,
@@ -851,11 +851,11 @@
           "czyste_konta": 3,
           "wpuszczone_gole": 14,
           "obrony": 0,
-          "xg": 0.91,
+          "xg": 0.95,
           "xa": 0.79,
           "zolta_kartka": 2,
           "czerwona_kartka": 0,
-          "bps": 203
+          "bps": 205
         }
       },
       {
@@ -927,7 +927,7 @@
           "czyste_konta": 5,
           "wpuszczone_gole": 9,
           "obrony": 0,
-          "xg": 4.71,
+          "xg": 4.72,
           "xa": 0.45,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
@@ -1003,7 +1003,7 @@
           "czyste_konta": 2,
           "wpuszczone_gole": 4,
           "obrony": 0,
-          "xg": 2.07,
+          "xg": 1.95,
           "xa": 0.67,
           "zolta_kartka": 1,
           "czerwona_kartka": 0,
@@ -1540,7 +1540,7 @@
               "bps": 13,
               "xg": 0.0,
               "xa": 0.05,
-              "xgc": 1.24,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1574,12 +1574,12 @@
               "samoboj": 0,
               "karny_obroniony": 0,
               "karny_nietrafiony": 0,
-              "odbiory": 1,
+              "odbiory": 0,
               "przechwyty": 0,
               "bps": 28,
               "xg": 0.8,
               "xa": 0.03,
-              "xgc": 1.21,
+              "xgc": 1.34,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1622,7 +1622,7 @@
               "bps": 20,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 1.24,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1662,8 +1662,8 @@
               "przechwyty": 2,
               "bps": 6,
               "xg": 0.22,
-              "xa": 0.35,
-              "xgc": 1.24,
+              "xa": 0.54,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1674,7 +1674,7 @@
               "bledy_suma": 2,
               "bilans": 2,
               "pozytywy_lista": [
-                "Kreacja z bocznego sektora (xA: 0.35)",
+                "Kreacja z bocznego sektora (xA: 0.54)",
                 "Odbiory i interwencje: 3"
               ],
               "bledy_lista": [
@@ -1701,23 +1701,23 @@
               "samoboj": 0,
               "karny_obroniony": 0,
               "karny_nietrafiony": 0,
-              "odbiory": 1,
+              "odbiory": 2,
               "przechwyty": 6,
               "bps": 11,
               "xg": 0.0,
               "xa": 0.03,
-              "xgc": 1.21,
+              "xgc": 1.34,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
             },
             "algorytm": {
-              "ocena": 6.8,
-              "pozytywy_suma": 7,
+              "ocena": 6.9,
+              "pozytywy_suma": 8,
               "bledy_suma": 0,
-              "bilans": 7,
+              "bilans": 8,
               "pozytywy_lista": [
-                "Odbiory i interwencje: 7"
+                "Odbiory i interwencje: 8"
               ],
               "bledy_lista": []
             },
@@ -1745,7 +1745,7 @@
               "bps": 17,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 1.24,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1779,12 +1779,12 @@
               "samoboj": 0,
               "karny_obroniony": 0,
               "karny_nietrafiony": 0,
-              "odbiory": 2,
+              "odbiory": 1,
               "przechwyty": 1,
               "bps": 27,
-              "xg": 0.04,
+              "xg": 0.02,
               "xa": 0.03,
-              "xgc": 1.21,
+              "xgc": 1.34,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1821,10 +1821,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 0,
               "przechwyty": 1,
-              "bps": -1,
+              "bps": 3,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 1.12,
+              "xgc": 1.25,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1863,9 +1863,9 @@
               "odbiory": 0,
               "przechwyty": 2,
               "bps": 8,
-              "xg": 0.08,
+              "xg": 0.28,
               "xa": 0.01,
-              "xgc": 1.21,
+              "xgc": 1.34,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1903,10 +1903,10 @@
               "karny_nietrafiony": 0,
               "odbiory": 2,
               "przechwyty": 5,
-              "bps": 10,
-              "xg": 0.27,
+              "bps": 12,
+              "xg": 0.31,
               "xa": 0.02,
-              "xgc": 1.24,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1945,7 +1945,7 @@
               "bps": 14,
               "xg": 0.0,
               "xa": 0.03,
-              "xgc": 1.24,
+              "xgc": 1.39,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -1986,7 +1986,7 @@
               "bps": 4,
               "xg": 0.0,
               "xa": 0.0,
-              "xgc": 0.04,
+              "xgc": 0.05,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2026,7 +2026,7 @@
               "bps": 0,
               "xg": 0.0,
               "xa": 0.01,
-              "xgc": 0.04,
+              "xgc": 0.05,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2065,8 +2065,8 @@
               "przechwyty": 3,
               "bps": 5,
               "xg": 0.0,
-              "xa": 0.06,
-              "xgc": 0.12,
+              "xa": 0.05,
+              "xgc": 0.14,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2104,9 +2104,9 @@
               "odbiory": 0,
               "przechwyty": 0,
               "bps": 3,
-              "xg": 0.09,
+              "xg": 0.1,
               "xa": 0.01,
-              "xgc": 0.04,
+              "xgc": 0.05,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2142,9 +2142,9 @@
               "odbiory": 0,
               "przechwyty": 0,
               "bps": 1,
-              "xg": 0.85,
+              "xg": 0.73,
               "xa": 0.0,
-              "xgc": 0.04,
+              "xgc": 0.05,
               "creativity": 0.0,
               "threat": 0.0,
               "influence": 0.0
@@ -2155,10 +2155,10 @@
               "bledy_suma": 1,
               "bilans": 0,
               "pozytywy_lista": [
-                "Groźne wejścia z boku (xG: 0.85)"
+                "Groźne wejścia z boku (xG: 0.73)"
               ],
               "bledy_lista": [
-                "Niewykorzystane szanse (xG: 0.85, 0 goli)"
+                "Niewykorzystane szanse (xG: 0.73, 0 goli)"
               ]
             },
             "zagral": true,
@@ -4724,6 +4724,15 @@
         "bilans": 43
       },
       {
+        "nazwa": "Andrew Robertson",
+        "pozycja": "BO",
+        "mecze": 4,
+        "srednia_ocena": 7.0,
+        "pozytywy_suma": 26,
+        "bledy_suma": 3,
+        "bilans": 23
+      },
+      {
         "nazwa": "Mateus Fernandes",
         "pozycja": "DP_SP",
         "mecze": 3,
@@ -4731,15 +4740,6 @@
         "pozytywy_suma": 29,
         "bledy_suma": 2,
         "bilans": 27
-      },
-      {
-        "nazwa": "Andrew Robertson",
-        "pozycja": "BO",
-        "mecze": 4,
-        "srednia_ocena": 6.97,
-        "pozytywy_suma": 25,
-        "bledy_suma": 3,
-        "bilans": 22
       },
       {
         "nazwa": "Micky van de Ven",
