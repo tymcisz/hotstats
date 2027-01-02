@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2027-01-01 18:42:54 UTC",
+  "ostatnia_aktualizacja_utc": "2027-01-02 00:51:02 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -45,6 +45,18 @@
         "poz": 3
       },
       {
+        "druzyna": "Leeds",
+        "m": 19,
+        "w": 9,
+        "r": 6,
+        "p": 4,
+        "gz": 30,
+        "gs": 15,
+        "bilans": 15,
+        "pkt": 33,
+        "poz": 4
+      },
+      {
         "druzyna": "Liverpool",
         "m": 18,
         "w": 9,
@@ -54,18 +66,6 @@
         "gs": 19,
         "bilans": 10,
         "pkt": 33,
-        "poz": 4
-      },
-      {
-        "druzyna": "Leeds",
-        "m": 18,
-        "w": 8,
-        "r": 6,
-        "p": 4,
-        "gz": 27,
-        "gs": 14,
-        "bilans": 13,
-        "pkt": 30,
         "poz": 5
       },
       {
@@ -166,13 +166,13 @@
       },
       {
         "druzyna": "Everton",
-        "m": 18,
+        "m": 19,
         "w": 4,
         "r": 7,
-        "p": 7,
-        "gz": 18,
-        "gs": 25,
-        "bilans": -7,
+        "p": 8,
+        "gz": 19,
+        "gs": 28,
+        "bilans": -9,
         "pkt": 19,
         "poz": 14
       },
