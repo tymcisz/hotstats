@@ -1,5 +1,5 @@
 {
-  "ostatnia_aktualizacja_utc": "2027-01-02 12:41:02 UTC",
+  "ostatnia_aktualizacja_utc": "2027-01-02 18:38:03 UTC",
   "autor": "Tymoteusz Pachura",
   "trener": "Roberto De Zerbi",
   "zrodla": {
@@ -10,15 +10,39 @@
     "tabela_pl": [
       {
         "druzyna": "Arsenal",
-        "m": 18,
-        "w": 12,
+        "m": 19,
+        "w": 13,
         "r": 5,
         "p": 1,
-        "gz": 31,
+        "gz": 33,
         "gs": 16,
-        "bilans": 15,
-        "pkt": 41,
+        "bilans": 17,
+        "pkt": 44,
         "poz": 1
+      },
+      {
+        "druzyna": "Brighton",
+        "m": 19,
+        "w": 11,
+        "r": 4,
+        "p": 4,
+        "gz": 41,
+        "gs": 14,
+        "bilans": 27,
+        "pkt": 37,
+        "poz": 2
+      },
+      {
+        "druzyna": "Liverpool",
+        "m": 19,
+        "w": 10,
+        "r": 6,
+        "p": 3,
+        "gz": 31,
+        "gs": 20,
+        "bilans": 11,
+        "pkt": 36,
+        "poz": 3
       },
       {
         "druzyna": "Man City",
@@ -30,19 +54,7 @@
         "gs": 22,
         "bilans": 12,
         "pkt": 35,
-        "poz": 2
-      },
-      {
-        "druzyna": "Brighton",
-        "m": 18,
-        "w": 10,
-        "r": 4,
-        "p": 4,
-        "gz": 37,
-        "gs": 12,
-        "bilans": 25,
-        "pkt": 34,
-        "poz": 3
+        "poz": 4
       },
       {
         "druzyna": "Leeds",
@@ -54,30 +66,18 @@
         "gs": 15,
         "bilans": 15,
         "pkt": 33,
-        "poz": 4
-      },
-      {
-        "druzyna": "Liverpool",
-        "m": 18,
-        "w": 9,
-        "r": 6,
-        "p": 3,
-        "gz": 29,
-        "gs": 19,
-        "bilans": 10,
-        "pkt": 33,
         "poz": 5
       },
       {
         "druzyna": "Brentford",
-        "m": 18,
+        "m": 19,
         "w": 7,
-        "r": 8,
+        "r": 9,
         "p": 3,
-        "gz": 32,
-        "gs": 18,
+        "gz": 36,
+        "gs": 22,
         "bilans": 14,
-        "pkt": 29,
+        "pkt": 30,
         "poz": 6
       },
       {
@@ -105,6 +105,18 @@
         "poz": 8
       },
       {
+        "druzyna": "Hull City",
+        "m": 19,
+        "w": 7,
+        "r": 7,
+        "p": 5,
+        "gz": 24,
+        "gs": 22,
+        "bilans": 2,
+        "pkt": 28,
+        "poz": 9
+      },
+      {
         "druzyna": "Newcastle",
         "m": 18,
         "w": 7,
@@ -114,7 +126,7 @@
         "gs": 25,
         "bilans": 3,
         "pkt": 26,
-        "poz": 9
+        "poz": 10
       },
       {
         "druzyna": "Bournemouth",
@@ -126,18 +138,6 @@
         "gs": 23,
         "bilans": 1,
         "pkt": 26,
-        "poz": 10
-      },
-      {
-        "druzyna": "Hull City",
-        "m": 18,
-        "w": 6,
-        "r": 7,
-        "p": 5,
-        "gz": 23,
-        "gs": 22,
-        "bilans": 1,
-        "pkt": 25,
         "poz": 11
       },
       {
@@ -154,14 +154,14 @@
       },
       {
         "druzyna": "Nott'm Forest",
-        "m": 18,
-        "w": 4,
+        "m": 19,
+        "w": 5,
         "r": 7,
         "p": 7,
-        "gz": 19,
+        "gz": 20,
         "gs": 25,
-        "bilans": -6,
-        "pkt": 19,
+        "bilans": -5,
+        "pkt": 22,
         "poz": 13
       },
       {
@@ -178,73 +178,73 @@
       },
       {
         "druzyna": "Man Utd",
-        "m": 18,
+        "m": 19,
         "w": 4,
         "r": 5,
-        "p": 9,
-        "gz": 25,
-        "gs": 35,
-        "bilans": -10,
+        "p": 10,
+        "gz": 27,
+        "gs": 39,
+        "bilans": -12,
         "pkt": 17,
         "poz": 15
       },
       {
         "druzyna": "Sunderland",
-        "m": 18,
+        "m": 19,
         "w": 4,
         "r": 5,
-        "p": 9,
+        "p": 10,
         "gz": 16,
-        "gs": 27,
-        "bilans": -11,
+        "gs": 28,
+        "bilans": -12,
         "pkt": 17,
         "poz": 16
       },
       {
         "druzyna": "Coventry City",
-        "m": 18,
+        "m": 19,
         "w": 5,
         "r": 1,
-        "p": 12,
-        "gz": 19,
-        "gs": 40,
-        "bilans": -21,
+        "p": 13,
+        "gz": 20,
+        "gs": 42,
+        "bilans": -22,
         "pkt": 16,
         "poz": 17
       },
       {
-        "druzyna": "Fulham",
-        "m": 18,
-        "w": 2,
-        "r": 7,
-        "p": 9,
-        "gz": 16,
-        "gs": 29,
-        "bilans": -13,
-        "pkt": 13,
+        "druzyna": "Crystal Palace",
+        "m": 19,
+        "w": 3,
+        "r": 5,
+        "p": 11,
+        "gz": 27,
+        "gs": 45,
+        "bilans": -18,
+        "pkt": 14,
         "poz": 18
       },
       {
-        "druzyna": "Crystal Palace",
-        "m": 18,
-        "w": 3,
-        "r": 4,
-        "p": 11,
-        "gz": 23,
-        "gs": 41,
-        "bilans": -18,
+        "druzyna": "Fulham",
+        "m": 19,
+        "w": 2,
+        "r": 7,
+        "p": 10,
+        "gz": 16,
+        "gs": 30,
+        "bilans": -14,
         "pkt": 13,
         "poz": 19
       },
       {
         "druzyna": "Ipswich Town",
-        "m": 18,
+        "m": 19,
         "w": 3,
         "r": 4,
-        "p": 11,
+        "p": 12,
         "gz": 18,
-        "gs": 39,
-        "bilans": -21,
+        "gs": 41,
+        "bilans": -23,
         "pkt": 13,
         "poz": 20
       }
